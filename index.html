@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EquilibraTech | Scalable Cloud, AI & Mission-Critical SaaS</title>
+  <meta name="description" content="EquilibraTech architects enterprise-grade digital platforms across GovTech, Crisis Response and HealthTech. Selected for the Brasil IT+ Delegation at MWC Barcelona 2027." />
+  <meta name="theme-color" content="#0B1120" />
+  <meta property="og:title" content="EquilibraTech | Cloud, AI & Mission-Critical SaaS" />
+  <meta property="og:description" content="Enterprise-grade platforms for GovTech, Crisis Response and HealthTech. Meet us at MWC Barcelona 2027." />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B1120'/%3E%3Cpath d='M16 5l9 5v12l-9 5-9-5V10z' fill='none' stroke='%230EA5E9' stroke-width='2.5'/%3E%3Cpath d='M10 16h12' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { 950: '#070C18', 900: '#0B1120', 800: '#111A2E', 700: '#1A2540' },
+            brand: { DEFAULT: '#0EA5E9', 300: '#7DD3FC', 400: '#38BDF8', 600: '#0284C7' }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body { background: #0B1120; }
+    .glass {
+      background: linear-gradient(145deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.09);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .glass-hover { transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
+    .glass-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(14,165,233,.5);
+      box-shadow: 0 20px 50px -20px rgba(14,165,233,.35);
+    }
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(14,165,233,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(14,165,233,.06) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 70%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 70%);
+    }
+    .text-gradient {
+      background: linear-gradient(90deg, #7DD3FC, #0EA5E9 60%, #38BDF8);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    section[id] { scroll-margin-top: 80px; }
+    select option { background: #111A2E; color: #fff; }
+    .lang-btn[aria-pressed="true"] { background: #0EA5E9; color: #070C18; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .glass-hover, .glass-hover:hover { transition: none; transform: none; }
+    }
+  </style>
+</head>
+
+<body class="font-sans text-slate-300 antialiased selection:bg-brand/30 selection:text-white">
+
+  <!-- =========================================================
+       SITE CONFIGURATION — edit these values to customize
+       ========================================================= -->
+  <script>
+    window.SITE_CONFIG = {
+      contactEmail: 'contato@equilibratec.com.br',
+      // Optional: set to a Formspree / Getform / custom endpoint URL to POST the form as JSON.
+      // Leave empty to use the mailto fallback (opens the visitor's email client).
+      formEndpoint: '',
+      // Default language when the visitor has no saved preference and the browser language is not EN/PT/ES.
+      defaultLang: 'en'
+    };
+  </script>
+
+  <!-- ====================== HEADER ====================== -->
+  <header id="top" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+    <div id="navbar" class="border-b border-transparent">
+      <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-8" aria-label="Primary">
+        <a href="#top" class="flex items-center gap-2.5" aria-label="EquilibraTech">
+          <svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 3l11 6.2v13.6L16 29 5 22.8V9.2z" stroke="#0EA5E9" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M16 3v26M5 9.2l22 13.6M27 9.2L5 22.8" stroke="#0EA5E9" stroke-opacity=".35" stroke-width="1.2"/>
+            <rect x="9" y="14.9" width="14" height="2.2" rx="1.1" fill="#fff"/>
+            <circle cx="16" cy="16" r="2.6" fill="#0EA5E9"/>
+          </svg>
+          <span class="font-display text-xl font-bold tracking-tight text-white">Equilibra<span class="text-brand">Tech</span></span>
+        </a>
+
+        <ul class="hidden items-center gap-8 text-sm font-medium lg:flex">
+          <li><a class="nav-link text-slate-300 transition hover:text-white" href="#solutions" data-i18n="nav.solutions"></a></li>
+          <li><a class="nav-link text-slate-300 transition hover:text-white" href="#recognition" data-i18n="nav.recognition"></a></li>
+          <li><a class="nav-link text-slate-300 transition hover:text-white" href="#security" data-i18n="nav.security"></a></li>
+          <li><a class="nav-link text-slate-300 transition hover:text-white" href="#contact" data-i18n="nav.contact"></a></li>
+        </ul>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="flex items-center rounded-lg border border-white/10 bg-white/5 p-0.5 text-xs font-semibold" role="group" aria-label="Language / Idioma / Idioma">
+            <button type="button" class="lang-btn rounded-md px-2.5 py-1.5 text-slate-300 transition hover:text-white" data-lang="en" aria-pressed="false" title="English">EN</button>
+            <button type="button" class="lang-btn rounded-md px-2.5 py-1.5 text-slate-300 transition hover:text-white" data-lang="pt" aria-pressed="false" title="Português">PT</button>
+            <button type="button" class="lang-btn rounded-md px-2.5 py-1.5 text-slate-300 transition hover:text-white" data-lang="es" aria-pressed="false" title="Español">ES</button>
+          </div>
+          <a href="#contact" data-interest="MWC Barcelona 2027 Meeting"
+             class="hidden items-center gap-2 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-navy-950 shadow-lg shadow-brand/25 transition hover:bg-brand-400 md:inline-flex">
+            <i data-lucide="calendar-check" class="h-4 w-4"></i> <span data-i18n="nav.cta"></span>
+          </a>
+          <button id="menuBtn" class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 text-white lg:hidden"
+                  aria-label="Menu" data-i18n-aria="nav.menu" aria-expanded="false" aria-controls="mobileMenu">
+            <i data-lucide="menu" class="h-5 w-5"></i>
+          </button>
+        </div>
+      </nav>
+
+      <div id="mobileMenu" class="hidden border-t border-white/10 bg-navy-900/95 backdrop-blur-xl lg:hidden">
+        <ul class="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-4 text-base font-medium">
+          <li><a class="block rounded-lg px-3 py-3 text-slate-200 hover:bg-white/5" href="#solutions" data-i18n="nav.solutions"></a></li>
+          <li><a class="block rounded-lg px-3 py-3 text-slate-200 hover:bg-white/5" href="#recognition" data-i18n="nav.recognition"></a></li>
+          <li><a class="block rounded-lg px-3 py-3 text-slate-200 hover:bg-white/5" href="#security" data-i18n="nav.security"></a></li>
+          <li><a class="block rounded-lg px-3 py-3 text-slate-200 hover:bg-white/5" href="#contact" data-i18n="nav.contact"></a></li>
+          <li class="pt-2">
+            <a href="#contact" data-interest="MWC Barcelona 2027 Meeting"
+               class="flex items-center justify-center gap-2 rounded-lg bg-brand px-4 py-3 text-sm font-semibold text-navy-950">
+              <i data-lucide="calendar-check" class="h-4 w-4"></i> <span data-i18n="nav.cta"></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================== HERO ====================== -->
+    <section class="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
+      <div class="grid-bg absolute inset-0" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-brand/20 blur-[140px]" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute top-60 -right-40 h-[360px] w-[360px] rounded-full bg-blue-600/20 blur-[120px]" aria-hidden="true"></div>
+
+      <div class="relative mx-auto max-w-5xl px-5 text-center sm:px-8">
+        <div class="reveal inline-flex max-w-full items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-1.5 text-xs font-medium text-brand-300 sm:text-sm">
+          <span class="relative flex h-2 w-2 shrink-0">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-brand"></span>
+          </span>
+          <span data-i18n="hero.badge"></span>
+        </div>
+
+        <h1 class="reveal mt-8 font-display text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl" data-i18n="hero.h1"></h1>
+
+        <p class="reveal mx-auto mt-6 max-w-3xl text-base leading-relaxed text-slate-400 sm:text-lg" data-i18n="hero.sub"></p>
+
+        <div class="reveal mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+          <a href="#solutions" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-7 py-3.5 font-semibold text-navy-950 shadow-xl shadow-brand/30 transition hover:bg-brand-400 sm:w-auto">
+            <span data-i18n="hero.cta1"></span> <i data-lucide="arrow-right" class="h-4 w-4"></i>
+          </a>
+          <a href="#contact" data-interest="Strategic Partnership / Founder Meeting"
+             class="glass inline-flex w-full items-center justify-center gap-2 rounded-xl px-7 py-3.5 font-semibold text-white transition hover:border-brand/50 sm:w-auto">
+            <i data-lucide="user-round" class="h-4 w-4 text-brand"></i> <span data-i18n="hero.cta2"></span>
+          </a>
+        </div>
+
+        <dl class="reveal mx-auto mt-16 grid max-w-3xl grid-cols-3 gap-3 sm:gap-6">
+          <div class="glass rounded-2xl px-3 py-4 sm:px-6 sm:py-5">
+            <dt class="text-[11px] uppercase tracking-wider text-slate-500 sm:text-xs" data-i18n="hero.s1t"></dt>
+            <dd class="mt-1 font-display text-sm font-semibold text-white sm:text-lg" data-i18n="hero.s1d"></dd>
+          </div>
+          <div class="glass rounded-2xl px-3 py-4 sm:px-6 sm:py-5">
+            <dt class="text-[11px] uppercase tracking-wider text-slate-500 sm:text-xs" data-i18n="hero.s2t"></dt>
+            <dd class="mt-1 font-display text-sm font-semibold text-white sm:text-lg">LGPD / GDPR-ready</dd>
+          </div>
+          <div class="glass rounded-2xl px-3 py-4 sm:px-6 sm:py-5">
+            <dt class="text-[11px] uppercase tracking-wider text-slate-500 sm:text-xs" data-i18n="hero.s3t"></dt>
+            <dd class="mt-1 font-display text-sm font-semibold text-white sm:text-lg" data-i18n="hero.s3d"></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ====================== SOLUTIONS ====================== -->
+    <section id="solutions" class="relative py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand" data-i18n="sol.eyebrow"></p>
+          <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl" data-i18n="sol.title"></h2>
+          <p class="mt-4 text-slate-400" data-i18n="sol.sub"></p>
+        </div>
+
+        <div class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <article class="reveal glass glass-hover flex flex-col rounded-2xl p-7">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand/15 text-brand ring-1 ring-brand/30">
+              <i data-lucide="building-2" class="h-6 w-6"></i>
+            </div>
+            <span class="mt-6 w-fit rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-xs font-medium text-brand-300" data-i18n="c1.tag"></span>
+            <h3 class="mt-4 font-display text-2xl font-bold text-white">MelhoraAí</h3>
+            <p class="text-sm font-medium text-brand-300" data-i18n="c1.sub"></p>
+            <p class="mt-4 flex-1 leading-relaxed text-slate-400" data-i18n="c1.desc"></p>
+            <a href="#contact" data-interest="GovTech &amp; Smart Cities (MelhoraAí)" class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand transition hover:gap-2.5 hover:text-brand-300">
+              <span data-i18n="sol.demo"></span> <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+            </a>
+          </article>
+
+          <article class="reveal glass glass-hover flex flex-col rounded-2xl p-7">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand/15 text-brand ring-1 ring-brand/30">
+              <i data-lucide="life-buoy" class="h-6 w-6"></i>
+            </div>
+            <span class="mt-6 w-fit rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-xs font-medium text-brand-300" data-i18n="c2.tag"></span>
+            <h3 class="mt-4 font-display text-2xl font-bold text-white">RedeAbrigo</h3>
+            <p class="text-sm font-medium text-brand-300" data-i18n="c2.sub"></p>
+            <p class="mt-4 flex-1 leading-relaxed text-slate-400" data-i18n="c2.desc"></p>
+            <a href="#contact" data-interest="Crisis Response (RedeAbrigo)" class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand transition hover:gap-2.5 hover:text-brand-300">
+              <span data-i18n="sol.demo"></span> <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+            </a>
+          </article>
+
+          <article class="reveal glass glass-hover flex flex-col rounded-2xl p-7 md:col-span-2 lg:col-span-1">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand/15 text-brand ring-1 ring-brand/30">
+              <i data-lucide="heart-pulse" class="h-6 w-6"></i>
+            </div>
+            <span class="mt-6 w-fit rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-xs font-medium text-brand-300" data-i18n="c3.tag"></span>
+            <h3 class="mt-4 font-display text-2xl font-bold text-white">EMDRBridge</h3>
+            <p class="text-sm font-medium text-brand-300" data-i18n="c3.sub"></p>
+            <p class="mt-4 flex-1 leading-relaxed text-slate-400" data-i18n="c3.desc"></p>
+            <a href="#contact" data-interest="HealthTech (EMDRBridge)" class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand transition hover:gap-2.5 hover:text-brand-300">
+              <span data-i18n="sol.demo"></span> <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== RECOGNITION ====================== -->
+    <section id="recognition" class="py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal relative overflow-hidden rounded-3xl border border-brand/25 bg-gradient-to-br from-navy-800 via-navy-900 to-navy-950 p-8 sm:p-12 lg:p-16">
+          <div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-brand/25 blur-[110px]" aria-hidden="true"></div>
+          <div class="pointer-events-none absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-blue-600/15 blur-[110px]" aria-hidden="true"></div>
+
+          <div class="relative grid items-center gap-12 lg:grid-cols-5">
+            <div class="lg:col-span-3">
+              <p class="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-brand">
+                <i data-lucide="award" class="h-4 w-4"></i> <span data-i18n="rec.eyebrow"></span>
+              </p>
+              <h2 class="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl" data-i18n="rec.title"></h2>
+              <p class="mt-6 text-base leading-relaxed text-slate-300 sm:text-lg" data-i18n="rec.p"></p>
+
+              <div class="glass mt-8 flex items-start gap-4 rounded-2xl p-5">
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand/15 text-brand ring-1 ring-brand/30">
+                  <i data-lucide="trophy" class="h-6 w-6"></i>
+                </div>
+                <div>
+                  <p class="font-display font-semibold text-white">Terapia PAC Online</p>
+                  <p class="text-sm text-slate-400" data-i18n="rec.award"></p>
+                </div>
+              </div>
+            </div>
+
+            <ul class="grid gap-4 lg:col-span-2">
+              <li class="glass flex items-start gap-4 rounded-2xl p-5">
+                <span class="font-display text-3xl font-bold text-gradient leading-none">20+</span>
+                <span class="text-sm leading-snug text-slate-300"><strong class="block text-white" data-i18n="rec.m1t"></strong><span data-i18n="rec.m1d"></span></span>
+              </li>
+              <li class="glass flex items-start gap-4 rounded-2xl p-5">
+                <i data-lucide="shield-check" class="mt-0.5 h-8 w-8 shrink-0 text-brand"></i>
+                <span class="text-sm leading-snug text-slate-300"><strong class="block text-white" data-i18n="rec.m2t"></strong><span data-i18n="rec.m2d"></span></span>
+              </li>
+              <li class="glass flex items-start gap-4 rounded-2xl p-5">
+                <i data-lucide="rocket" class="mt-0.5 h-8 w-8 shrink-0 text-brand"></i>
+                <span class="text-sm leading-snug text-slate-300"><strong class="block text-white" data-i18n="rec.m3t"></strong><span data-i18n="rec.m3d"></span></span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== CAPABILITIES ====================== -->
+    <section id="security" class="py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand" data-i18n="cap.eyebrow"></p>
+          <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl" data-i18n="cap.title"></h2>
+          <p class="mt-4 text-slate-400" data-i18n="cap.sub"></p>
+        </div>
+
+        <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="reveal glass glass-hover rounded-2xl p-6">
+            <i data-lucide="cloud-cog" class="h-8 w-8 text-brand"></i>
+            <h3 class="mt-5 font-display text-lg font-semibold text-white" data-i18n="cap.p1t"></h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400" data-i18n="cap.p1d"></p>
+          </div>
+          <div class="reveal glass glass-hover rounded-2xl p-6">
+            <i data-lucide="brain-circuit" class="h-8 w-8 text-brand"></i>
+            <h3 class="mt-5 font-display text-lg font-semibold text-white" data-i18n="cap.p2t"></h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400" data-i18n="cap.p2d"></p>
+          </div>
+          <div class="reveal glass glass-hover rounded-2xl p-6">
+            <i data-lucide="lock-keyhole" class="h-8 w-8 text-brand"></i>
+            <h3 class="mt-5 font-display text-lg font-semibold text-white" data-i18n="cap.p3t"></h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400" data-i18n="cap.p3d"></p>
+          </div>
+          <div class="reveal glass glass-hover rounded-2xl p-6">
+            <i data-lucide="activity" class="h-8 w-8 text-brand"></i>
+            <h3 class="mt-5 font-display text-lg font-semibold text-white" data-i18n="cap.p4t"></h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400" data-i18n="cap.p4d"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== CONTACT ====================== -->
+    <section id="contact" class="relative py-20 sm:py-28">
+      <div class="pointer-events-none absolute inset-x-0 top-1/3 mx-auto h-72 max-w-3xl rounded-full bg-brand/10 blur-[130px]" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand" data-i18n="ct.eyebrow"></p>
+          <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl" data-i18n="ct.title"></h2>
+          <p class="mt-4 text-slate-400" data-i18n="ct.sub"></p>
+        </div>
+
+        <div class="mt-14 grid gap-6 lg:grid-cols-5">
+          <aside class="reveal glass rounded-2xl p-7 sm:p-8 lg:col-span-2">
+            <h3 class="font-display text-xl font-semibold text-white" data-i18n="ct.direct"></h3>
+            <ul class="mt-6 space-y-5 text-sm">
+              <li class="flex gap-4">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand/15 text-brand"><i data-lucide="building" class="h-5 w-5"></i></span>
+                <span><span class="block text-xs uppercase tracking-wider text-slate-500" data-i18n="ct.company"></span><span class="text-white">EquilibraTech Soluções Tecnológicas Ltda.</span></span>
+              </li>
+              <li class="flex gap-4">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand/15 text-brand"><i data-lucide="map-pin" class="h-5 w-5"></i></span>
+                <span><span class="block text-xs uppercase tracking-wider text-slate-500" data-i18n="ct.location"></span><span class="text-white" data-i18n="ct.locationVal"></span></span>
+              </li>
+              <li class="flex gap-4">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand/15 text-brand"><i data-lucide="user-round" class="h-5 w-5"></i></span>
+                <span><span class="block text-xs uppercase tracking-wider text-slate-500" data-i18n="ct.rep"></span><span class="text-white">Caiuby Barros de Souza</span><span class="block text-slate-400" data-i18n="ct.role"></span></span>
+              </li>
+              <li class="flex gap-4">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand/15 text-brand"><i data-lucide="mail" class="h-5 w-5"></i></span>
+                <span class="min-w-0"><span class="block text-xs uppercase tracking-wider text-slate-500">Email</span>
+                  <a data-email-link class="break-all text-brand-300 underline-offset-4 hover:underline" href="#">email</a></span>
+              </li>
+            </ul>
+
+            <div class="mt-8 rounded-xl border border-brand/20 bg-brand/5 p-4 text-sm text-slate-300">
+              <p class="flex items-center gap-2 font-semibold text-white"><i data-lucide="calendar-days" class="h-4 w-4 text-brand"></i> MWC Barcelona 2027</p>
+              <p class="mt-1 text-slate-400" data-i18n="ct.mwc"></p>
+            </div>
+          </aside>
+
+          <div class="reveal glass rounded-2xl p-7 sm:p-8 lg:col-span-3">
+            <div id="formWrap">
+              <h3 class="font-display text-xl font-semibold text-white" data-i18n="f.title"></h3>
+              <form id="contactForm" class="mt-6 grid gap-5 sm:grid-cols-2" novalidate>
+                <div>
+                  <label for="name" class="mb-1.5 block text-sm font-medium text-slate-300"><span data-i18n="f.name"></span> <span class="text-brand">*</span></label>
+                  <input id="name" name="name" type="text" required autocomplete="name" data-i18n-ph="f.namePh"
+                         class="w-full rounded-lg border border-white/10 bg-navy-950/60 px-4 py-3 text-white placeholder-slate-600 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/30" />
+                </div>
+                <div>
+                  <label for="org" class="mb-1.5 block text-sm font-medium text-slate-300"><span data-i18n="f.org"></span> <span class="text-brand">*</span></label>
+                  <input id="org" name="organization" type="text" required autocomplete="organization" data-i18n-ph="f.orgPh"
+                         class="w-full rounded-lg border border-white/10 bg-navy-950/60 px-4 py-3 text-white placeholder-slate-600 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/30" />
+                </div>
+                <div>
+                  <label for="country" class="mb-1.5 block text-sm font-medium text-slate-300"><span data-i18n="f.country"></span> <span class="text-brand">*</span></label>
+                  <input id="country" name="country" type="text" required autocomplete="country-name" data-i18n-ph="f.countryPh"
+                         class="w-full rounded-lg border border-white/10 bg-navy-950/60 px-4 py-3 text-white placeholder-slate-600 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/30" />
+                </div>
+                <div>
+                  <label for="interest" class="mb-1.5 block text-sm font-medium text-slate-300"><span data-i18n="f.interest"></span> <span class="text-brand">*</span></label>
+                  <select id="interest" name="interest" required
+                          class="w-full rounded-lg border border-white/10 bg-navy-950/60 px-4 py-3 text-white outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/30">
+                    <option value="" disabled selected data-i18n="f.select"></option>
+                    <option value="MWC Barcelona 2027 Meeting" data-i18n="o.mwc"></option>
+                    <option value="GovTech &amp; Smart Cities (MelhoraAí)" data-i18n="o.gov"></option>
+                    <option value="Crisis Response (RedeAbrigo)" data-i18n="o.crisis"></option>
+                    <option value="HealthTech (EMDRBridge)" data-i18n="o.health"></option>
+                    <option value="Strategic Partnership / Founder Meeting" data-i18n="o.partner"></option>
+                    <option value="European Distribution" data-i18n="o.dist"></option>
+                    <option value="Investment" data-i18n="o.invest"></option>
+                    <option value="Other" data-i18n="o.other"></option>
+                  </select>
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="message" class="mb-1.5 block text-sm font-medium text-slate-300" data-i18n="f.message"></label>
+                  <textarea id="message" name="message" rows="4" data-i18n-ph="f.messagePh"
+                            class="w-full resize-y rounded-lg border border-white/10 bg-navy-950/60 px-4 py-3 text-white placeholder-slate-600 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/30"></textarea>
+                </div>
+                <p id="formError" class="hidden text-sm text-red-400 sm:col-span-2" role="alert"></p>
+                <div class="sm:col-span-2">
+                  <button id="submitBtn" type="submit"
+                          class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-7 py-3.5 font-semibold text-navy-950 shadow-xl shadow-brand/25 transition hover:bg-brand-400 disabled:opacity-60 sm:w-auto">
+                    <i data-lucide="send" class="h-4 w-4"></i> <span data-i18n="f.submit"></span>
+                  </button>
+                  <p class="mt-3 text-xs text-slate-500" data-i18n="f.privacy"></p>
+                </div>
+              </form>
+            </div>
+
+            <div id="formSuccess" class="hidden py-8 text-center" role="status" aria-live="polite">
+              <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400 ring-1 ring-emerald-400/30">
+                <i data-lucide="check" class="h-8 w-8"></i>
+              </div>
+              <h3 class="mt-6 font-display text-2xl font-bold text-white" data-i18n="f.okTitle"></h3>
+              <p id="successText" class="mx-auto mt-3 max-w-md text-slate-400"></p>
+              <div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                <a id="mailtoFallback" href="#" class="hidden items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-navy-950 hover:bg-brand-400">
+                  <i data-lucide="mail" class="h-4 w-4"></i> <span data-i18n="f.okMail"></span>
+                </a>
+                <button id="resetForm" type="button" class="rounded-lg border border-white/15 px-5 py-2.5 text-sm font-semibold text-white hover:border-brand/50" data-i18n="f.okAgain"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================== FOOTER ====================== -->
+  <footer class="border-t border-white/10 bg-navy-950">
+    <div class="mx-auto flex max-w-7xl flex-col items-center gap-4 px-5 py-10 text-center sm:px-8 md:flex-row md:justify-between md:text-left">
+      <div>
+        <p class="text-sm text-slate-400" data-i18n="ft.copy"></p>
+        <p class="mt-1 text-xs text-slate-500" data-i18n="ft.sub"></p>
+      </div>
+      <a href="#top" class="inline-flex items-center gap-2 text-sm font-medium text-slate-400 hover:text-white">
+        <span data-i18n="ft.top"></span> <i data-lucide="arrow-up" class="h-4 w-4"></i>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================
+    // TRANSLATIONS (EN / PT / ES) — edit copy here
+    // =========================================================
+    const B = '<strong class="text-white">', BC = '<strong class="text-brand-300">', E = '</strong>';
+    const GR = (t) => `<span class="text-gradient">${t}</span>`;
+
+    const I18N = {
+      en: {
+        'meta.title': 'EquilibraTech | Scalable Cloud, AI & Mission-Critical SaaS',
+        'meta.desc': 'EquilibraTech architects enterprise-grade digital platforms across GovTech, Crisis Response and HealthTech. Selected for the Brasil IT+ Delegation at MWC Barcelona 2027.',
+        'nav.solutions': 'Solutions', 'nav.recognition': 'Global Recognition', 'nav.security': 'Tech & Security', 'nav.contact': 'Contact',
+        'nav.cta': 'Book MWC 2027 Meeting', 'nav.menu': 'Menu',
+        'hero.badge': 'Selected Candidate • Brasil IT+ Delegation | MWC Barcelona 2027',
+        'hero.h1': `Scalable Cloud, AI & ${GR('Mission-Critical SaaS')} Solutions for Global Impact.`,
+        'hero.sub': 'EquilibraTech architects enterprise-grade digital platforms across GovTech, Crisis Response, and HealthTech—combining resilient cloud infrastructure, applied AI, and international scientific validation.',
+        'hero.cta1': 'Explore Our Portfolio', 'hero.cta2': 'Connect With Our Founder',
+        'hero.s1t': 'Sectors', 'hero.s1d': 'Gov · Crisis · Health', 'hero.s2t': 'Compliance', 'hero.s3t': 'Experience', 'hero.s3d': '20+ Years',
+        'sol.eyebrow': 'Core Solutions Portfolio', 'sol.title': 'Platforms built for the moments that matter',
+        'sol.sub': 'Three production-grade SaaS products serving cities, humanitarian responders and clinicians.', 'sol.demo': 'Request Demo',
+        'c1.tag': 'Cloud SaaS • Civic Intelligence', 'c1.sub': 'GovTech & Smart Cities',
+        'c1.desc': 'Smart municipal management and citizen engagement platform empowering city governments with real-time operational analytics, automated workflows, and transparent public service delivery.',
+        'c2.tag': 'Offline-First • Disaster Response', 'c2.sub': 'Humanitarian & Crisis Logistics',
+        'c2.desc': 'Mission-critical emergency shelter and humanitarian logistics management system built for Civil Defense and NGOs, engineered to operate seamlessly even in zero-connectivity disaster zones.',
+        'c3.tag': 'HealthTech SaaS • Clinical Security', 'c3.sub': 'Digital Health & Teletherapy',
+        'c3.desc': 'Specialized SaaS and PWA platform for trauma therapists, featuring precision bilateral stimulation tools, encrypted session workflows, and cross-device clinical stability.',
+        'rec.eyebrow': 'International Recognition & Track Record', 'rec.title': 'Internationally Validated Engineering',
+        'rec.p': `Our engineering team is behind ${B}Terapia PAC Online${E}, winner of the ${BC}International Scientific Innovation Award in Lisbon${E} (International Learning Congress)—proving global scientific credibility, applied AI reporting, and European market alignment.`,
+        'rec.award': 'Winner · International Scientific Innovation Award · Lisbon, Portugal',
+        'rec.m1t': 'Years of Experience', 'rec.m1d': 'Senior Software Architecture across mission-critical systems.',
+        'rec.m2t': 'Cloud, AI & Data Privacy', 'rec.m2d': 'Enterprise cloud and AI integration, LGPD / GDPR-ready.',
+        'rec.m3t': 'Proven in Production', 'rec.m3d': 'Deployments across Public & Healthcare sectors.',
+        'cap.eyebrow': 'Enterprise Capabilities', 'cap.title': 'Aligned with the themes shaping MWC 2027', 'cap.sub': 'Four engineering pillars behind every platform we deliver.',
+        'cap.p1t': 'Cloud-Native SaaS Architecture', 'cap.p1d': 'Multi-tenant, elastic and API-first platforms designed to scale from one municipality to a whole continent.',
+        'cap.p2t': 'Applied Artificial Intelligence', 'cap.p2d': 'Practical AI for analytics, automated reporting and decision support—integrated into real operational workflows.',
+        'cap.p3t': 'Information Security & Compliance', 'cap.p3d': 'Encryption, access control and privacy-by-design practices aligned with LGPD and GDPR requirements.',
+        'cap.p4t': 'High-Availability Mission Systems', 'cap.p4d': 'Resilient, offline-capable systems engineered to keep operating when connectivity and conditions do not.',
+        'ct.eyebrow': 'Contact & International Partnerships', 'ct.title': 'Let’s build resilient technology together',
+        'ct.sub': 'B2B partnerships, European distribution and MWC Barcelona 2027 meeting scheduling.',
+        'ct.direct': 'Direct Contact', 'ct.company': 'Company', 'ct.location': 'Location', 'ct.locationVal': 'Curitiba / Pinhais, Paraná, Brazil',
+        'ct.rep': 'Representative', 'ct.role': 'Founder & Principal Architect',
+        'ct.mwc': 'Part of the Brasil IT+ Delegation. Request a slot and we’ll confirm within 2 business days.',
+        'f.title': 'Request a Meeting or Demo', 'f.name': 'Name', 'f.namePh': 'Jane Doe', 'f.org': 'Organization', 'f.orgPh': 'Company / Institution',
+        'f.country': 'Country', 'f.countryPh': 'Spain', 'f.interest': 'Interest Area', 'f.select': 'Select an area',
+        'f.message': 'Message', 'f.messagePh': 'Tell us about your goals, timeline and preferred meeting dates.',
+        'f.submit': 'Request Demo', 'f.privacy': 'Your data is used only to answer this request, in line with LGPD / GDPR principles.',
+        'f.required': 'Please complete all required fields.', 'f.fail': 'We could not send your request. Please try again or email us directly.',
+        'f.okTitle': 'Request received', 'f.okSent': 'Thank you, {name}. Our team will get back to you shortly.',
+        'f.okMailto': 'Thank you, {name}. To complete your request, send it with your email client below.',
+        'f.okMail': 'Send via email client', 'f.okAgain': 'Send another request',
+        'o.mwc': 'MWC Barcelona 2027 Meeting', 'o.gov': 'GovTech & Smart Cities (MelhoraAí)', 'o.crisis': 'Crisis Response (RedeAbrigo)',
+        'o.health': 'HealthTech (EMDRBridge)', 'o.partner': 'Strategic Partnership / Founder Meeting', 'o.dist': 'European Distribution', 'o.invest': 'Investment', 'o.other': 'Other',
+        'ft.copy': '© 2026–2027 EquilibraTech Soluções Tecnológicas Ltda. All rights reserved.',
+        'ft.sub': 'Proud participant in the Brasil IT+ Internationalization Program (Softex / ApexBrasil).', 'ft.top': 'Back to top'
+      },
+
+      pt: {
+        'meta.title': 'EquilibraTech | Nuvem Escalável, IA e SaaS de Missão Crítica',
+        'meta.desc': 'A EquilibraTech projeta plataformas digitais de nível empresarial para GovTech, Resposta a Crises e HealthTech. Selecionada para a Delegação Brasil IT+ no MWC Barcelona 2027.',
+        'nav.solutions': 'Soluções', 'nav.recognition': 'Reconhecimento Global', 'nav.security': 'Tecnologia e Segurança', 'nav.contact': 'Contato',
+        'nav.cta': 'Agendar Reunião MWC 2027', 'nav.menu': 'Menu',
+        'hero.badge': 'Empresa Selecionada • Delegação Brasil IT+ | MWC Barcelona 2027',
+        'hero.h1': `Soluções Escaláveis em Nuvem, IA e ${GR('SaaS de Missão Crítica')} para Impacto Global.`,
+        'hero.sub': 'A EquilibraTech projeta plataformas digitais de nível empresarial para GovTech, Resposta a Crises e HealthTech — combinando infraestrutura em nuvem resiliente, IA aplicada e validação científica internacional.',
+        'hero.cta1': 'Conheça Nosso Portfólio', 'hero.cta2': 'Fale com Nosso Fundador',
+        'hero.s1t': 'Setores', 'hero.s1d': 'Gov · Crise · Saúde', 'hero.s2t': 'Conformidade', 'hero.s3t': 'Experiência', 'hero.s3d': '20+ Anos',
+        'sol.eyebrow': 'Portfólio de Soluções', 'sol.title': 'Plataformas feitas para os momentos que importam',
+        'sol.sub': 'Três produtos SaaS em produção que atendem cidades, equipes humanitárias e profissionais de saúde.', 'sol.demo': 'Solicitar Demonstração',
+        'c1.tag': 'SaaS em Nuvem • Inteligência Cívica', 'c1.sub': 'GovTech e Cidades Inteligentes',
+        'c1.desc': 'Plataforma de gestão municipal inteligente e engajamento cidadão que capacita governos locais com análises operacionais em tempo real, fluxos de trabalho automatizados e entrega transparente de serviços públicos.',
+        'c2.tag': 'Offline-First • Resposta a Desastres', 'c2.sub': 'Logística Humanitária e de Crises',
+        'c2.desc': 'Sistema de missão crítica para gestão de abrigos emergenciais e logística humanitária, desenvolvido para a Defesa Civil e ONGs e projetado para funcionar perfeitamente mesmo em zonas de desastre sem conectividade.',
+        'c3.tag': 'SaaS HealthTech • Segurança Clínica', 'c3.sub': 'Saúde Digital e Teleterapia',
+        'c3.desc': 'Plataforma SaaS e PWA especializada para terapeutas de trauma, com ferramentas de estimulação bilateral de precisão, fluxos de sessão criptografados e estabilidade clínica entre dispositivos.',
+        'rec.eyebrow': 'Reconhecimento Internacional e Histórico', 'rec.title': 'Engenharia Validada Internacionalmente',
+        'rec.p': `Nossa equipe de engenharia está por trás do ${B}Terapia PAC Online${E}, vencedor do ${BC}Prêmio Internacional de Inovação Científica em Lisboa${E} (International Learning Congress) — comprovando credibilidade científica global, relatórios com IA aplicada e alinhamento com o mercado europeu.`,
+        'rec.award': 'Vencedor · Prêmio Internacional de Inovação Científica · Lisboa, Portugal',
+        'rec.m1t': 'Anos de Experiência', 'rec.m1d': 'Arquitetura de software sênior em sistemas de missão crítica.',
+        'rec.m2t': 'Nuvem, IA e Privacidade de Dados', 'rec.m2d': 'Nuvem corporativa e integração de IA, prontos para LGPD / GDPR.',
+        'rec.m3t': 'Comprovado em Produção', 'rec.m3d': 'Implantações nos setores público e de saúde.',
+        'cap.eyebrow': 'Capacidades Corporativas', 'cap.title': 'Alinhadas aos temas que movem o MWC 2027', 'cap.sub': 'Quatro pilares de engenharia por trás de cada plataforma que entregamos.',
+        'cap.p1t': 'Arquitetura SaaS Cloud-Native', 'cap.p1d': 'Plataformas multi-tenant, elásticas e API-first, projetadas para escalar de um município a um continente inteiro.',
+        'cap.p2t': 'Inteligência Artificial Aplicada', 'cap.p2d': 'IA prática para análises, relatórios automatizados e apoio à decisão — integrada a fluxos operacionais reais.',
+        'cap.p3t': 'Segurança da Informação e Conformidade', 'cap.p3d': 'Criptografia, controle de acesso e práticas de privacidade desde a concepção, alinhadas à LGPD e ao GDPR.',
+        'cap.p4t': 'Sistemas de Missão com Alta Disponibilidade', 'cap.p4d': 'Sistemas resilientes e capazes de operar offline, projetados para continuar funcionando quando a conectividade e as condições falham.',
+        'ct.eyebrow': 'Contato e Parcerias Internacionais', 'ct.title': 'Vamos construir tecnologia resiliente juntos',
+        'ct.sub': 'Parcerias B2B, distribuição na Europa e agendamento de reuniões no MWC Barcelona 2027.',
+        'ct.direct': 'Contato Direto', 'ct.company': 'Empresa', 'ct.location': 'Localização', 'ct.locationVal': 'Curitiba / Pinhais, Paraná, Brasil',
+        'ct.rep': 'Representante', 'ct.role': 'Fundador e Arquiteto Principal',
+        'ct.mwc': 'Integrante da Delegação Brasil IT+. Solicite um horário e confirmaremos em até 2 dias úteis.',
+        'f.title': 'Solicite uma Reunião ou Demonstração', 'f.name': 'Nome', 'f.namePh': 'Maria Silva', 'f.org': 'Organização', 'f.orgPh': 'Empresa / Instituição',
+        'f.country': 'País', 'f.countryPh': 'Espanha', 'f.interest': 'Área de Interesse', 'f.select': 'Selecione uma área',
+        'f.message': 'Mensagem', 'f.messagePh': 'Conte-nos sobre seus objetivos, prazos e datas preferidas para reunião.',
+        'f.submit': 'Solicitar Demonstração', 'f.privacy': 'Seus dados são usados apenas para responder a esta solicitação, em linha com os princípios da LGPD / GDPR.',
+        'f.required': 'Preencha todos os campos obrigatórios.', 'f.fail': 'Não foi possível enviar sua solicitação. Tente novamente ou escreva diretamente para nós.',
+        'f.okTitle': 'Solicitação recebida', 'f.okSent': 'Obrigado, {name}. Nossa equipe entrará em contato em breve.',
+        'f.okMailto': 'Obrigado, {name}. Para concluir sua solicitação, envie-a pelo seu programa de e-mail abaixo.',
+        'f.okMail': 'Enviar pelo programa de e-mail', 'f.okAgain': 'Enviar outra solicitação',
+        'o.mwc': 'Reunião MWC Barcelona 2027', 'o.gov': 'GovTech e Cidades Inteligentes (MelhoraAí)', 'o.crisis': 'Resposta a Crises (RedeAbrigo)',
+        'o.health': 'HealthTech (EMDRBridge)', 'o.partner': 'Parceria Estratégica / Reunião com o Fundador', 'o.dist': 'Distribuição na Europa', 'o.invest': 'Investimento', 'o.other': 'Outro',
+        'ft.copy': '© 2026–2027 EquilibraTech Soluções Tecnológicas Ltda. Todos os direitos reservados.',
+        'ft.sub': 'Orgulhosa participante do Programa de Internacionalização Brasil IT+ (Softex / ApexBrasil).', 'ft.top': 'Voltar ao topo'
+      },
+
+      es: {
+        'meta.title': 'EquilibraTech | Nube Escalable, IA y SaaS de Misión Crítica',
+        'meta.desc': 'EquilibraTech diseña plataformas digitales de nivel empresarial para GovTech, Respuesta a Crisis y HealthTech. Seleccionada para la Delegación Brasil IT+ en el MWC Barcelona 2027.',
+        'nav.solutions': 'Soluciones', 'nav.recognition': 'Reconocimiento Global', 'nav.security': 'Tecnología y Seguridad', 'nav.contact': 'Contacto',
+        'nav.cta': 'Reservar Reunión MWC 2027', 'nav.menu': 'Menú',
+        'hero.badge': 'Empresa Seleccionada • Delegación Brasil IT+ | MWC Barcelona 2027',
+        'hero.h1': `Soluciones Escalables en la Nube, IA y ${GR('SaaS de Misión Crítica')} para un Impacto Global.`,
+        'hero.sub': 'EquilibraTech diseña plataformas digitales de nivel empresarial para GovTech, Respuesta a Crisis y HealthTech, combinando infraestructura en la nube resiliente, IA aplicada y validación científica internacional.',
+        'hero.cta1': 'Explore Nuestro Portafolio', 'hero.cta2': 'Hable con Nuestro Fundador',
+        'hero.s1t': 'Sectores', 'hero.s1d': 'Gob · Crisis · Salud', 'hero.s2t': 'Cumplimiento', 'hero.s3t': 'Experiencia', 'hero.s3d': '+20 Años',
+        'sol.eyebrow': 'Portafolio de Soluciones', 'sol.title': 'Plataformas creadas para los momentos que importan',
+        'sol.sub': 'Tres productos SaaS en producción al servicio de ciudades, equipos humanitarios y profesionales de la salud.', 'sol.demo': 'Solicitar Demostración',
+        'c1.tag': 'SaaS en la Nube • Inteligencia Cívica', 'c1.sub': 'GovTech y Ciudades Inteligentes',
+        'c1.desc': 'Plataforma de gestión municipal inteligente y participación ciudadana que ofrece a los gobiernos locales analítica operativa en tiempo real, flujos de trabajo automatizados y una prestación transparente de los servicios públicos.',
+        'c2.tag': 'Offline-First • Respuesta a Desastres', 'c2.sub': 'Logística Humanitaria y de Crisis',
+        'c2.desc': 'Sistema de misión crítica para la gestión de refugios de emergencia y logística humanitaria, creado para Protección Civil y ONG, y diseñado para funcionar sin interrupciones incluso en zonas de desastre sin conectividad.',
+        'c3.tag': 'SaaS HealthTech • Seguridad Clínica', 'c3.sub': 'Salud Digital y Teleterapia',
+        'c3.desc': 'Plataforma SaaS y PWA especializada para terapeutas de trauma, con herramientas de estimulación bilateral de precisión, flujos de sesión cifrados y estabilidad clínica en todos los dispositivos.',
+        'rec.eyebrow': 'Reconocimiento Internacional y Trayectoria', 'rec.title': 'Ingeniería Validada Internacionalmente',
+        'rec.p': `Nuestro equipo de ingeniería está detrás de ${B}Terapia PAC Online${E}, ganador del ${BC}Premio Internacional de Innovación Científica en Lisboa${E} (International Learning Congress), lo que demuestra credibilidad científica global, informes con IA aplicada y alineación con el mercado europeo.`,
+        'rec.award': 'Ganador · Premio Internacional de Innovación Científica · Lisboa, Portugal',
+        'rec.m1t': 'Años de Experiencia', 'rec.m1d': 'Arquitectura de software sénior en sistemas de misión crítica.',
+        'rec.m2t': 'Nube, IA y Privacidad de Datos', 'rec.m2d': 'Nube empresarial e integración de IA, listas para LGPD / GDPR.',
+        'rec.m3t': 'Probado en Producción', 'rec.m3d': 'Implementaciones en los sectores público y sanitario.',
+        'cap.eyebrow': 'Capacidades Empresariales', 'cap.title': 'Alineadas con los temas que marcan el MWC 2027', 'cap.sub': 'Cuatro pilares de ingeniería detrás de cada plataforma que entregamos.',
+        'cap.p1t': 'Arquitectura SaaS Cloud-Native', 'cap.p1d': 'Plataformas multi-tenant, elásticas y API-first, diseñadas para escalar desde un municipio hasta un continente entero.',
+        'cap.p2t': 'Inteligencia Artificial Aplicada', 'cap.p2d': 'IA práctica para analítica, informes automatizados y apoyo a la decisión, integrada en flujos operativos reales.',
+        'cap.p3t': 'Seguridad de la Información y Cumplimiento', 'cap.p3d': 'Cifrado, control de acceso y privacidad desde el diseño, alineados con los requisitos de la LGPD y el GDPR.',
+        'cap.p4t': 'Sistemas de Misión de Alta Disponibilidad', 'cap.p4d': 'Sistemas resilientes y con capacidad offline, diseñados para seguir funcionando cuando fallan la conectividad y las condiciones.',
+        'ct.eyebrow': 'Contacto y Alianzas Internacionales', 'ct.title': 'Construyamos juntos tecnología resiliente',
+        'ct.sub': 'Alianzas B2B, distribución europea y programación de reuniones en el MWC Barcelona 2027.',
+        'ct.direct': 'Contacto Directo', 'ct.company': 'Empresa', 'ct.location': 'Ubicación', 'ct.locationVal': 'Curitiba / Pinhais, Paraná, Brasil',
+        'ct.rep': 'Representante', 'ct.role': 'Fundador y Arquitecto Principal',
+        'ct.mwc': 'Parte de la Delegación Brasil IT+. Solicite un horario y lo confirmaremos en un máximo de 2 días hábiles.',
+        'f.title': 'Solicite una Reunión o Demostración', 'f.name': 'Nombre', 'f.namePh': 'María García', 'f.org': 'Organización', 'f.orgPh': 'Empresa / Institución',
+        'f.country': 'País', 'f.countryPh': 'España', 'f.interest': 'Área de Interés', 'f.select': 'Seleccione un área',
+        'f.message': 'Mensaje', 'f.messagePh': 'Cuéntenos sus objetivos, plazos y fechas preferidas para la reunión.',
+        'f.submit': 'Solicitar Demostración', 'f.privacy': 'Sus datos se utilizan únicamente para responder a esta solicitud, conforme a los principios de la LGPD / GDPR.',
+        'f.required': 'Complete todos los campos obligatorios.', 'f.fail': 'No pudimos enviar su solicitud. Inténtelo de nuevo o escríbanos directamente.',
+        'f.okTitle': 'Solicitud recibida', 'f.okSent': 'Gracias, {name}. Nuestro equipo se pondrá en contacto con usted en breve.',
+        'f.okMailto': 'Gracias, {name}. Para completar su solicitud, envíela con su cliente de correo a continuación.',
+        'f.okMail': 'Enviar con el cliente de correo', 'f.okAgain': 'Enviar otra solicitud',
+        'o.mwc': 'Reunión MWC Barcelona 2027', 'o.gov': 'GovTech y Ciudades Inteligentes (MelhoraAí)', 'o.crisis': 'Respuesta a Crisis (RedeAbrigo)',
+        'o.health': 'HealthTech (EMDRBridge)', 'o.partner': 'Alianza Estratégica / Reunión con el Fundador', 'o.dist': 'Distribución en Europa', 'o.invest': 'Inversión', 'o.other': 'Otro',
+        'ft.copy': '© 2026–2027 EquilibraTech Soluções Tecnológicas Ltda. Todos los derechos reservados.',
+        'ft.sub': 'Orgullosa participante del Programa de Internacionalización Brasil IT+ (Softex / ApexBrasil).', 'ft.top': 'Volver arriba'
+      }
+    };
+
+    (function () {
+      const cfg = window.SITE_CONFIG;
+      const $ = (s, r = document) => r.querySelector(s);
+      const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+      const SUPPORTED = ['en', 'pt', 'es'];
+
+      let lang = 'en';
+      let successState = null; // { name, sent } while the confirmation panel is visible
+      const t = (k) => (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
+
+      function renderSuccess() {
+        if (!successState) return;
+        const first = (successState.name || '').trim().split(' ')[0];
+        $('#successText').textContent = t(successState.sent ? 'f.okSent' : 'f.okMailto').replace('{name}', first);
+      }
+
+      function applyLang(l) {
+        lang = SUPPORTED.includes(l) ? l : 'en';
+        document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
+        document.title = t('meta.title');
+        $('meta[name="description"]').setAttribute('content', t('meta.desc'));
+        $('meta[property="og:title"]').setAttribute('content', t('meta.title'));
+        $('meta[property="og:description"]').setAttribute('content', t('meta.desc'));
+        $$('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
+        $$('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+        $$('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+        $$('.lang-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+        renderSuccess();
+        if ($('#formError').dataset.key) $('#formError').textContent = t($('#formError').dataset.key);
+        try { localStorage.setItem('eqt-lang', lang); } catch (_) {}
+      }
+
+      function detectLang() {
+        const q = new URLSearchParams(location.search).get('lang');
+        if (SUPPORTED.includes(q)) return q;
+        let saved = null;
+        try { saved = localStorage.getItem('eqt-lang'); } catch (_) {}
+        if (SUPPORTED.includes(saved)) return saved;
+        const nav = (navigator.language || '').slice(0, 2).toLowerCase();
+        if (SUPPORTED.includes(nav)) return nav;
+        return SUPPORTED.includes(cfg.defaultLang) ? cfg.defaultLang : 'en';
+      }
+
+      applyLang(detectLang());
+      if (window.lucide) lucide.createIcons();
+
+      $$('.lang-btn').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+
+      // Configurable email
+      $$('[data-email-link]').forEach(a => { a.href = 'mailto:' + cfg.contactEmail; a.textContent = cfg.contactEmail; });
+
+      // Navbar background on scroll
+      const navbar = $('#navbar');
+      const onScroll = () => {
+        const scrolled = window.scrollY > 20;
+        navbar.classList.toggle('bg-navy-900/80', scrolled);
+        navbar.classList.toggle('backdrop-blur-xl', scrolled);
+        navbar.classList.toggle('border-white/10', scrolled);
+        navbar.classList.toggle('border-transparent', !scrolled);
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      // Mobile menu
+      const menuBtn = $('#menuBtn'), menu = $('#mobileMenu');
+      const setMenu = open => {
+        menu.classList.toggle('hidden', !open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuBtn.innerHTML = '<i data-lucide="' + (open ? 'x' : 'menu') + '" class="h-5 w-5"></i>';
+        lucide.createIcons();
+      };
+      menuBtn.addEventListener('click', () => setMenu(menu.classList.contains('hidden')));
+      $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+      // Scroll reveal
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      $$('.reveal').forEach(el => io.observe(el));
+
+      // Active nav link highlight
+      const links = $$('.nav-link');
+      const sections = links.map(l => $(l.getAttribute('href')));
+      const spy = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (!e.isIntersecting) return;
+          links.forEach(l => {
+            const on = l.getAttribute('href') === '#' + e.target.id;
+            l.classList.toggle('text-white', on);
+            l.classList.toggle('text-slate-300', !on);
+          });
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      sections.forEach(s => s && spy.observe(s));
+
+      // Pre-select interest from CTAs (option values are language-independent)
+      const interest = $('#interest');
+      $$('[data-interest]').forEach(a => a.addEventListener('click', () => {
+        const opt = [...interest.options].find(o => o.value === a.dataset.interest);
+        if (opt) interest.value = opt.value;
+      }));
+
+      // Form
+      const form = $('#contactForm'), wrap = $('#formWrap'), success = $('#formSuccess');
+      const err = $('#formError'), btn = $('#submitBtn');
+      const fallback = $('#mailtoFallback');
+
+      const showError = key => { err.dataset.key = key; err.textContent = t(key); err.classList.remove('hidden'); };
+      const hideError = () => { delete err.dataset.key; err.classList.add('hidden'); };
+
+      form.addEventListener('submit', async ev => {
+        ev.preventDefault();
+        const data = Object.fromEntries(new FormData(form).entries());
+        const missing = ['name', 'organization', 'country', 'interest'].filter(k => !String(data[k] || '').trim());
+        if (missing.length) {
+          showError('f.required');
+          const first = form.elements[missing[0]]; first && first.focus();
+          return;
+        }
+        hideError();
+
+        const subject = `[EquilibraTech] ${data.interest} — ${data.organization}`;
+        const body = `Name: ${data.name}\nOrganization: ${data.organization}\nCountry: ${data.country}\nInterest: ${data.interest}\nLanguage: ${lang}\n\n${data.message || ''}`;
+        const mailto = `mailto:${cfg.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+        btn.disabled = true;
+        let sent = false;
+        if (cfg.formEndpoint) {
+          try {
+            const res = await fetch(cfg.formEndpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify({ ...data, language: lang })
+            });
+            sent = res.ok;
+          } catch (_) { sent = false; }
+          if (!sent) {
+            showError('f.fail');
+            btn.disabled = false;
+            return;
+          }
+        }
+
+        fallback.classList.toggle('hidden', sent);
+        fallback.classList.toggle('inline-flex', !sent);
+        fallback.href = mailto;
+        successState = { name: data.name, sent };
+        renderSuccess();
+        wrap.classList.add('hidden');
+        success.classList.remove('hidden');
+        lucide.createIcons();
+        btn.disabled = false;
+      });
+
+      $('#resetForm').addEventListener('click', () => {
+        form.reset();
+        successState = null;
+        success.classList.add('hidden');
+        wrap.classList.remove('hidden');
+      });
+    })();
+  </script>
+</body>
+</html>
