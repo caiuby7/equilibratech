@@ -202,7 +202,7 @@
           <p class="mt-4 text-slate-400" data-i18n="sol.sub"></p>
         </div>
 
-        <div class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-14 grid gap-6 md:grid-cols-2">
           <article class="reveal glass glass-hover group flex flex-col rounded-2xl p-7">
             <a href="https://www.melhoraai.com.br" target="_blank" rel="noopener noreferrer" class="mb-5 block aspect-video w-full overflow-hidden rounded-lg border border-slate-700/60 bg-slate-900" aria-label="MelhoraAí">
               <img src="images/melhoraai-dashboard.webp" alt="MelhoraAí municipal operations dashboard with real-time civic analytics" class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105" onerror="showShotFallback(this)" />
@@ -267,7 +267,7 @@
             </div>
           </article>
 
-          <article class="reveal glass glass-hover group flex flex-col rounded-2xl p-7 md:col-span-2 lg:col-span-1">
+          <article class="reveal glass glass-hover group flex flex-col rounded-2xl p-7">
             <a href="https://emdrbridge.com.br" target="_blank" rel="noopener noreferrer" class="mb-5 block aspect-video w-full overflow-hidden rounded-lg border border-slate-700/60 bg-slate-900" aria-label="EMDRBridge">
               <img src="images/emdrbridge-session.webp" alt="EMDRBridge teletherapy session with bilateral stimulation tools for trauma clinicians" class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105" onerror="showShotFallback(this)" />
               <div class="shot-fallback hidden h-full w-full flex-col">
@@ -294,6 +294,38 @@
                 <span data-i18n="sol.visit"></span> <i data-lucide="external-link" class="h-4 w-4"></i>
               </a>
               <a href="#contact" data-interest="HealthTech (EMDRBridge)" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand transition hover:gap-2.5 hover:text-brand-300">
+                <span data-i18n="sol.demo"></span> <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="reveal glass glass-hover group flex flex-col rounded-2xl p-7">
+            <a href="https://paconlineoficial.com.br/" target="_blank" rel="noopener noreferrer" class="mb-5 block aspect-video w-full overflow-hidden rounded-lg border border-slate-700/60 bg-slate-900" aria-label="Terapia PAC Online">
+              <img src="images/terapiapac-platform.webp" alt="Terapia PAC Online cognitive auditory training platform for speech-language pathologists" class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105" onerror="showShotFallback(this)" />
+              <div class="shot-fallback hidden h-full w-full flex-col">
+                <div class="flex items-center gap-1.5 border-b border-white/10 bg-navy-800 px-3 py-2">
+                  <span class="h-2 w-2 rounded-full bg-red-400/80"></span>
+                  <span class="h-2 w-2 rounded-full bg-amber-400/80"></span>
+                  <span class="h-2 w-2 rounded-full bg-emerald-400/80"></span>
+                  <span class="ml-2 truncate rounded bg-white/5 px-2 py-0.5 text-[10px] text-slate-500">paconlineoficial.com.br</span>
+                </div>
+                <div class="flex flex-1 items-center justify-center bg-gradient-to-br from-navy-800 to-navy-950">
+                  <i data-lucide="headphones" class="h-10 w-10 text-brand/70"></i>
+                </div>
+              </div>
+            </a>
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand/15 text-brand ring-1 ring-brand/30">
+              <i data-lucide="headphones" class="h-6 w-6"></i>
+            </div>
+            <span class="mt-6 w-fit rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-xs font-medium text-brand-300" data-i18n="c4.tag"></span>
+            <h3 class="mt-4 font-display text-2xl font-bold text-white"><a href="https://paconlineoficial.com.br/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-300">Terapia PAC Online</a></h3>
+            <p class="text-sm font-medium text-brand-300" data-i18n="c4.sub"></p>
+            <p class="mt-4 flex-1 leading-relaxed text-slate-400" data-i18n="c4.desc"></p>
+            <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+              <a href="https://paconlineoficial.com.br/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-semibold text-white transition hover:text-brand-300">
+                <span data-i18n="sol.visit"></span> <i data-lucide="external-link" class="h-4 w-4"></i>
+              </a>
+              <a href="#contact" data-interest="HealthTech (Terapia PAC Online)" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand transition hover:gap-2.5 hover:text-brand-300">
                 <span data-i18n="sol.demo"></span> <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
               </a>
             </div>
@@ -448,6 +480,7 @@
                     <option value="GovTech &amp; Smart Cities (MelhoraAí)" data-i18n="o.gov"></option>
                     <option value="Crisis Response (RedeAbrigo)" data-i18n="o.crisis"></option>
                     <option value="HealthTech (EMDRBridge)" data-i18n="o.health"></option>
+                    <option value="HealthTech (Terapia PAC Online)" data-i18n="o.pac"></option>
                     <option value="Strategic Partnership / Founder Meeting" data-i18n="o.partner"></option>
                     <option value="European Distribution" data-i18n="o.dist"></option>
                     <option value="Investment" data-i18n="o.invest"></option>
@@ -521,13 +554,15 @@
         'hero.cta1': 'Explore Our Portfolio', 'hero.cta2': 'Connect With Our Founder',
         'hero.s1t': 'Sectors', 'hero.s1d': 'Gov · Crisis · Health', 'hero.s2t': 'Compliance', 'hero.s3t': 'Experience', 'hero.s3d': '20+ Years',
         'sol.eyebrow': 'Core Solutions Portfolio', 'sol.title': 'Platforms built for the moments that matter',
-        'sol.sub': 'Three production-grade SaaS products serving cities, humanitarian responders and clinicians.', 'sol.demo': 'Request Demo', 'sol.visit': 'Visit site',
+        'sol.sub': 'Four production-grade platforms serving cities, humanitarian responders and clinicians.', 'sol.demo': 'Request Demo', 'sol.visit': 'Visit site',
         'c1.tag': 'Cloud SaaS • Civic Intelligence', 'c1.sub': 'GovTech & Smart Cities',
         'c1.desc': 'Smart municipal management and citizen engagement platform empowering city governments with real-time operational analytics, automated workflows, and transparent public service delivery.',
         'c2.tag': 'Offline-First • Disaster Response', 'c2.sub': 'Humanitarian & Crisis Logistics',
         'c2.desc': 'Mission-critical emergency shelter and humanitarian logistics management system built for Civil Defense and NGOs, engineered to operate seamlessly even in zero-connectivity disaster zones.',
         'c3.tag': 'HealthTech SaaS • Clinical Security', 'c3.sub': 'Digital Health & Teletherapy',
         'c3.desc': 'Specialized SaaS and PWA platform for trauma therapists, featuring precision bilateral stimulation tools, encrypted session workflows, and cross-device clinical stability.',
+        'c4.tag': 'HealthTech SaaS • Scientific Validation', 'c4.sub': 'Auditory-Cognitive Teletherapy',
+        'c4.desc': 'Award-winning cognitive auditory training platform for speech-language pathologists, delivering live remote sessions, personalized protocols and internationally recognized clinical evidence.',
         'rec.eyebrow': 'International Recognition & Track Record', 'rec.title': 'Internationally Validated Engineering',
         'rec.p': `Our engineering team is behind ${B}<a href="https://paconlineoficial.com.br/" target="_blank" rel="noopener noreferrer" class="underline-offset-4 hover:underline">Terapia PAC Online</a>${E}, winner of the ${BC}International Scientific Innovation Award in Lisbon${E} (International Learning Congress)—proving global scientific credibility, applied AI reporting, and European market alignment.`,
         'rec.award': 'Winner · International Scientific Innovation Award · Lisbon, Portugal',
@@ -553,7 +588,7 @@
         'f.okMailto': 'Thank you, {name}. To complete your request, send it with your email client below.',
         'f.okMail': 'Send via email client', 'f.okAgain': 'Send another request',
         'o.mwc': 'MWC Barcelona 2027 Meeting', 'o.gov': 'GovTech & Smart Cities (MelhoraAí)', 'o.crisis': 'Crisis Response (RedeAbrigo)',
-        'o.health': 'HealthTech (EMDRBridge)', 'o.partner': 'Strategic Partnership / Founder Meeting', 'o.dist': 'European Distribution', 'o.invest': 'Investment', 'o.other': 'Other',
+        'o.health': 'HealthTech (EMDRBridge)', 'o.pac': 'HealthTech (Terapia PAC Online)', 'o.partner': 'Strategic Partnership / Founder Meeting', 'o.dist': 'European Distribution', 'o.invest': 'Investment', 'o.other': 'Other',
         'ft.copy': '© 2026–2027 EquilibraTech Soluções Tecnológicas Ltda. All rights reserved.',
         'ft.sub': 'Proud participant in the Brasil IT+ Internationalization Program (Softex / ApexBrasil).', 'ft.top': 'Back to top'
       },
@@ -569,13 +604,15 @@
         'hero.cta1': 'Conheça Nosso Portfólio', 'hero.cta2': 'Fale com Nosso Fundador',
         'hero.s1t': 'Setores', 'hero.s1d': 'Gov · Crise · Saúde', 'hero.s2t': 'Conformidade', 'hero.s3t': 'Experiência', 'hero.s3d': '20+ Anos',
         'sol.eyebrow': 'Portfólio de Soluções', 'sol.title': 'Plataformas feitas para os momentos que importam',
-        'sol.sub': 'Três produtos SaaS em produção que atendem cidades, equipes humanitárias e profissionais de saúde.', 'sol.demo': 'Solicitar Demonstração', 'sol.visit': 'Acessar o site',
+        'sol.sub': 'Quatro plataformas em produção que atendem cidades, equipes humanitárias e profissionais de saúde.', 'sol.demo': 'Solicitar Demonstração', 'sol.visit': 'Acessar o site',
         'c1.tag': 'SaaS em Nuvem • Inteligência Cívica', 'c1.sub': 'GovTech e Cidades Inteligentes',
         'c1.desc': 'Plataforma de gestão municipal inteligente e engajamento cidadão que capacita governos locais com análises operacionais em tempo real, fluxos de trabalho automatizados e entrega transparente de serviços públicos.',
         'c2.tag': 'Offline-First • Resposta a Desastres', 'c2.sub': 'Logística Humanitária e de Crises',
         'c2.desc': 'Sistema de missão crítica para gestão de abrigos emergenciais e logística humanitária, desenvolvido para a Defesa Civil e ONGs e projetado para funcionar perfeitamente mesmo em zonas de desastre sem conectividade.',
         'c3.tag': 'SaaS HealthTech • Segurança Clínica', 'c3.sub': 'Saúde Digital e Teleterapia',
         'c3.desc': 'Plataforma SaaS e PWA especializada para terapeutas de trauma, com ferramentas de estimulação bilateral de precisão, fluxos de sessão criptografados e estabilidade clínica entre dispositivos.',
+        'c4.tag': 'SaaS HealthTech • Validação Científica', 'c4.sub': 'Teleterapia Auditivo-Cognitiva',
+        'c4.desc': 'Plataforma premiada de treinamento auditivo cognitivo para fonoaudiólogos, com sessões remotas ao vivo, protocolos personalizados e evidência clínica reconhecida internacionalmente.',
         'rec.eyebrow': 'Reconhecimento Internacional e Histórico', 'rec.title': 'Engenharia Validada Internacionalmente',
         'rec.p': `Nossa equipe de engenharia está por trás do ${B}<a href="https://paconlineoficial.com.br/" target="_blank" rel="noopener noreferrer" class="underline-offset-4 hover:underline">Terapia PAC Online</a>${E}, vencedor do ${BC}Prêmio Internacional de Inovação Científica em Lisboa${E} (International Learning Congress) — comprovando credibilidade científica global, relatórios com IA aplicada e alinhamento com o mercado europeu.`,
         'rec.award': 'Vencedor · Prêmio Internacional de Inovação Científica · Lisboa, Portugal',
@@ -601,7 +638,7 @@
         'f.okMailto': 'Obrigado, {name}. Para concluir sua solicitação, envie-a pelo seu programa de e-mail abaixo.',
         'f.okMail': 'Enviar pelo programa de e-mail', 'f.okAgain': 'Enviar outra solicitação',
         'o.mwc': 'Reunião MWC Barcelona 2027', 'o.gov': 'GovTech e Cidades Inteligentes (MelhoraAí)', 'o.crisis': 'Resposta a Crises (RedeAbrigo)',
-        'o.health': 'HealthTech (EMDRBridge)', 'o.partner': 'Parceria Estratégica / Reunião com o Fundador', 'o.dist': 'Distribuição na Europa', 'o.invest': 'Investimento', 'o.other': 'Outro',
+        'o.health': 'HealthTech (EMDRBridge)', 'o.pac': 'HealthTech (Terapia PAC Online)', 'o.partner': 'Parceria Estratégica / Reunião com o Fundador', 'o.dist': 'Distribuição na Europa', 'o.invest': 'Investimento', 'o.other': 'Outro',
         'ft.copy': '© 2026–2027 EquilibraTech Soluções Tecnológicas Ltda. Todos os direitos reservados.',
         'ft.sub': 'Orgulhosa participante do Programa de Internacionalização Brasil IT+ (Softex / ApexBrasil).', 'ft.top': 'Voltar ao topo'
       },
@@ -617,13 +654,15 @@
         'hero.cta1': 'Explore Nuestro Portafolio', 'hero.cta2': 'Hable con Nuestro Fundador',
         'hero.s1t': 'Sectores', 'hero.s1d': 'Gob · Crisis · Salud', 'hero.s2t': 'Cumplimiento', 'hero.s3t': 'Experiencia', 'hero.s3d': '+20 Años',
         'sol.eyebrow': 'Portafolio de Soluciones', 'sol.title': 'Plataformas creadas para los momentos que importan',
-        'sol.sub': 'Tres productos SaaS en producción al servicio de ciudades, equipos humanitarios y profesionales de la salud.', 'sol.demo': 'Solicitar Demostración', 'sol.visit': 'Visitar el sitio',
+        'sol.sub': 'Cuatro plataformas en producción al servicio de ciudades, equipos humanitarios y profesionales de la salud.', 'sol.demo': 'Solicitar Demostración', 'sol.visit': 'Visitar el sitio',
         'c1.tag': 'SaaS en la Nube • Inteligencia Cívica', 'c1.sub': 'GovTech y Ciudades Inteligentes',
         'c1.desc': 'Plataforma de gestión municipal inteligente y participación ciudadana que ofrece a los gobiernos locales analítica operativa en tiempo real, flujos de trabajo automatizados y una prestación transparente de los servicios públicos.',
         'c2.tag': 'Offline-First • Respuesta a Desastres', 'c2.sub': 'Logística Humanitaria y de Crisis',
         'c2.desc': 'Sistema de misión crítica para la gestión de refugios de emergencia y logística humanitaria, creado para Protección Civil y ONG, y diseñado para funcionar sin interrupciones incluso en zonas de desastre sin conectividad.',
         'c3.tag': 'SaaS HealthTech • Seguridad Clínica', 'c3.sub': 'Salud Digital y Teleterapia',
         'c3.desc': 'Plataforma SaaS y PWA especializada para terapeutas de trauma, con herramientas de estimulación bilateral de precisión, flujos de sesión cifrados y estabilidad clínica en todos los dispositivos.',
+        'c4.tag': 'SaaS HealthTech • Validación Científica', 'c4.sub': 'Teleterapia Auditivo-Cognitiva',
+        'c4.desc': 'Plataforma premiada de entrenamiento auditivo cognitivo para fonoaudiólogos, con sesiones remotas en vivo, protocolos personalizados y evidencia clínica reconocida internacionalmente.',
         'rec.eyebrow': 'Reconocimiento Internacional y Trayectoria', 'rec.title': 'Ingeniería Validada Internacionalmente',
         'rec.p': `Nuestro equipo de ingeniería está detrás de ${B}<a href="https://paconlineoficial.com.br/" target="_blank" rel="noopener noreferrer" class="underline-offset-4 hover:underline">Terapia PAC Online</a>${E}, ganador del ${BC}Premio Internacional de Innovación Científica en Lisboa${E} (International Learning Congress), lo que demuestra credibilidad científica global, informes con IA aplicada y alineación con el mercado europeo.`,
         'rec.award': 'Ganador · Premio Internacional de Innovación Científica · Lisboa, Portugal',
@@ -649,7 +688,7 @@
         'f.okMailto': 'Gracias, {name}. Para completar su solicitud, envíela con su cliente de correo a continuación.',
         'f.okMail': 'Enviar con el cliente de correo', 'f.okAgain': 'Enviar otra solicitud',
         'o.mwc': 'Reunión MWC Barcelona 2027', 'o.gov': 'GovTech y Ciudades Inteligentes (MelhoraAí)', 'o.crisis': 'Respuesta a Crisis (RedeAbrigo)',
-        'o.health': 'HealthTech (EMDRBridge)', 'o.partner': 'Alianza Estratégica / Reunión con el Fundador', 'o.dist': 'Distribución en Europa', 'o.invest': 'Inversión', 'o.other': 'Otro',
+        'o.health': 'HealthTech (EMDRBridge)', 'o.pac': 'HealthTech (Terapia PAC Online)', 'o.partner': 'Alianza Estratégica / Reunión con el Fundador', 'o.dist': 'Distribución en Europa', 'o.invest': 'Inversión', 'o.other': 'Otro',
         'ft.copy': '© 2026–2027 EquilibraTech Soluções Tecnológicas Ltda. Todos los derechos reservados.',
         'ft.sub': 'Orgullosa participante del Programa de Internacionalización Brasil IT+ (Softex / ApexBrasil).', 'ft.top': 'Volver arriba'
       }
