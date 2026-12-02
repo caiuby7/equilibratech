@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>EquilibraTech | Scalable Cloud, AI & Mission-Critical SaaS</title>
-  <meta name="description" content="EquilibraTech architects enterprise-grade digital platforms across GovTech, Crisis Response and HealthTech. Brasil IT+ member and MWC Barcelona 2027 applicant." />
+  <meta name="description" content="EquilibraTech architects enterprise-grade digital platforms across GovTech, Crisis Response and HealthTech." />
   <meta name="theme-color" content="#F6F7FA" />
   <meta property="og:title" content="EquilibraTech | Cloud, AI & Mission-Critical SaaS" />
-  <meta property="og:description" content="Enterprise-grade platforms for GovTech, Crisis Response and HealthTech. Meet us at MWC Barcelona 2027." />
+  <meta property="og:description" content="Enterprise-grade platforms for GovTech, Crisis Response and HealthTech." />
   <meta property="og:type" content="website" />
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B1120'/%3E%3Cpath d='M16 5l9 5v12l-9 5-9-5V10z' fill='none' stroke='%230EA5E9' stroke-width='2.5'/%3E%3Cpath d='M10 16h12' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" />
@@ -57,6 +57,7 @@
     section[id] { scroll-margin-top: 80px; }
     .lang-btn[aria-pressed="true"] { background: #0B1220; color: #fff; }
     select option { background: #fff; color: #0B1220; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto !important; }
       .reveal { opacity: 1; transform: none; transition: none; }
@@ -74,6 +75,7 @@
   <script>
     window.SITE_CONFIG = {
       contactEmail: 'contato@equilibratech.com.br',
+      webmailUrl: 'https://webmail.equilibratech.com.br/default.aspx?=contato%40equilibratech.com.br',
       // Optional: set to a Formspree / Getform / custom endpoint URL to POST the form as JSON.
       // Leave empty to use the mailto fallback (opens the visitor's email client).
       formEndpoint: '',
@@ -109,7 +111,7 @@
             <button type="button" class="lang-btn rounded-md px-2.5 py-1.5 text-slate-500 transition hover:text-navy-950" data-lang="pt" aria-pressed="false" title="Português">PT</button>
             <button type="button" class="lang-btn rounded-md px-2.5 py-1.5 text-slate-500 transition hover:text-navy-950" data-lang="es" aria-pressed="false" title="Español">ES</button>
           </div>
-          <a href="#contact" data-interest="MWC Barcelona 2027 Meeting"
+          <a href="#contact" data-interest="Meeting"
              class="hidden items-center gap-2 rounded-lg bg-navy-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-navy-800 md:inline-flex">
             <i data-lucide="calendar-check" class="h-4 w-4"></i> <span data-i18n="nav.cta"></span>
           </a>
@@ -127,7 +129,7 @@
           <li><a class="block rounded-lg px-3 py-3 text-slate-700 hover:bg-slate-50" href="#security" data-i18n="nav.security"></a></li>
           <li><a class="block rounded-lg px-3 py-3 text-slate-700 hover:bg-slate-50" href="#contact" data-i18n="nav.contact"></a></li>
           <li class="pt-2">
-            <a href="#contact" data-interest="MWC Barcelona 2027 Meeting"
+            <a href="#contact" data-interest="Meeting"
                class="flex items-center justify-center gap-2 rounded-lg bg-navy-950 px-4 py-3 text-sm font-semibold text-white">
               <i data-lucide="calendar-check" class="h-4 w-4"></i> <span data-i18n="nav.cta"></span>
             </a>
@@ -141,14 +143,7 @@
     <!-- ====================== HERO ====================== -->
     <section class="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
       <div class="relative mx-auto max-w-5xl px-5 text-center sm:px-8">
-        <div class="inline-flex max-w-full items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-xs font-medium text-slate-600 sm:text-sm">
-          <span class="relative flex h-2 w-2 shrink-0">
-            <span class="relative inline-flex h-2 w-2 rounded-full bg-brand"></span>
-          </span>
-          <span data-i18n="hero.badge"></span>
-        </div>
-
-        <h1 class="mt-8 font-display text-4xl font-bold leading-[1.08] tracking-tight text-navy-950 sm:text-5xl lg:text-6xl" data-i18n="hero.h1"></h1>
+        <h1 class="font-display text-4xl font-bold leading-[1.08] tracking-tight text-navy-950 sm:text-5xl lg:text-6xl" data-i18n="hero.h1"></h1>
 
         <p class="mx-auto mt-6 max-w-3xl text-base leading-relaxed text-slate-500 sm:text-lg" data-i18n="hero.sub"></p>
 
@@ -190,7 +185,7 @@
 
         <div class="mt-14 grid gap-6 md:grid-cols-2">
           <article class="reveal glass glass-hover group flex flex-col rounded-2xl p-7">
-            <a href="https://www.melhoraai.com.br" target="_blank" rel="noopener noreferrer" class="mb-5 block aspect-video w-full overflow-hidden rounded-lg border border-slate-700/60 bg-slate-900" aria-label="MelhoraAí">
+            <button type="button" class="shot-open mb-5 block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-200 bg-slate-900 text-left aspect-video" data-i18n-aria="sol.viewShot">
               <img src="images/melhoraai-dashboard.webp" alt="MelhoraAí municipal operations dashboard with real-time civic analytics" class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105" onerror="showShotFallback(this)" />
               <div class="shot-fallback hidden h-full w-full flex-col">
                 <div class="flex items-center gap-1.5 border-b border-white/10 bg-navy-800 px-3 py-2">
@@ -203,7 +198,7 @@
                   <i data-lucide="building-2" class="h-10 w-10 text-brand/70"></i>
                 </div>
               </div>
-            </a>
+            </button>
             <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand/15 text-brand ring-1 ring-brand/30">
               <i data-lucide="building-2" class="h-6 w-6"></i>
             </div>
@@ -222,7 +217,7 @@
           </article>
 
           <article class="reveal glass glass-hover group flex flex-col rounded-2xl p-7">
-            <a href="https://redeabrigo.com.br" target="_blank" rel="noopener noreferrer" class="mb-5 block aspect-video w-full overflow-hidden rounded-lg border border-slate-700/60 bg-slate-900" aria-label="RedeAbrigo">
+            <button type="button" class="shot-open mb-5 block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-200 bg-slate-900 text-left aspect-video" data-i18n-aria="sol.viewShot">
               <img src="images/redeabrigo-offline.webp" alt="RedeAbrigo humanitarian logistics interface designed for offline disaster-zone operations" class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105" onerror="showShotFallback(this)" />
               <div class="shot-fallback hidden h-full w-full flex-col">
                 <div class="flex items-center gap-1.5 border-b border-white/10 bg-navy-800 px-3 py-2">
@@ -235,7 +230,7 @@
                   <i data-lucide="life-buoy" class="h-10 w-10 text-brand/70"></i>
                 </div>
               </div>
-            </a>
+            </button>
             <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand/15 text-brand ring-1 ring-brand/30">
               <i data-lucide="life-buoy" class="h-6 w-6"></i>
             </div>
@@ -254,7 +249,7 @@
           </article>
 
           <article class="reveal glass glass-hover group flex flex-col rounded-2xl p-7">
-            <a href="https://emdrbridge.com.br" target="_blank" rel="noopener noreferrer" class="mb-5 block aspect-video w-full overflow-hidden rounded-lg border border-slate-700/60 bg-slate-900" aria-label="EMDRBridge">
+            <button type="button" class="shot-open mb-5 block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-200 bg-slate-900 text-left aspect-video" data-i18n-aria="sol.viewShot">
               <img src="images/emdrbridge-session.webp" alt="EMDRBridge teletherapy session with bilateral stimulation tools for trauma clinicians" class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105" onerror="showShotFallback(this)" />
               <div class="shot-fallback hidden h-full w-full flex-col">
                 <div class="flex items-center gap-1.5 border-b border-white/10 bg-navy-800 px-3 py-2">
@@ -267,7 +262,7 @@
                   <i data-lucide="heart-pulse" class="h-10 w-10 text-brand/70"></i>
                 </div>
               </div>
-            </a>
+            </button>
             <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand/15 text-brand ring-1 ring-brand/30">
               <i data-lucide="heart-pulse" class="h-6 w-6"></i>
             </div>
@@ -286,7 +281,7 @@
           </article>
 
           <article class="reveal glass glass-hover group flex flex-col rounded-2xl p-7">
-            <a href="https://paconlineoficial.com.br/" target="_blank" rel="noopener noreferrer" class="mb-5 block aspect-video w-full overflow-hidden rounded-lg border border-slate-700/60 bg-slate-900" aria-label="Terapia PAC Online">
+            <button type="button" class="shot-open mb-5 block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-200 bg-slate-900 text-left aspect-video" data-i18n-aria="sol.viewShot">
               <img src="images/terapiapac-platform.webp" alt="Terapia PAC Online cognitive auditory training platform for speech-language pathologists" class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105" onerror="showShotFallback(this)" />
               <div class="shot-fallback hidden h-full w-full flex-col">
                 <div class="flex items-center gap-1.5 border-b border-white/10 bg-navy-800 px-3 py-2">
@@ -299,7 +294,7 @@
                   <i data-lucide="headphones" class="h-10 w-10 text-brand/70"></i>
                 </div>
               </div>
-            </a>
+            </button>
             <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand/15 text-brand ring-1 ring-brand/30">
               <i data-lucide="headphones" class="h-6 w-6"></i>
             </div>
@@ -333,29 +328,29 @@
               <h2 class="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl" data-i18n="rec.title"></h2>
               <p class="mt-6 text-base leading-relaxed text-slate-300 sm:text-lg" data-i18n="rec.p"></p>
 
-              <div class="glass mt-8 flex items-start gap-4 rounded-2xl p-5">
-                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand/15 text-brand ring-1 ring-brand/30">
+              <div class="mt-8 flex items-start gap-4 rounded-2xl bg-white p-5">
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-brand">
                   <i data-lucide="trophy" class="h-6 w-6"></i>
                 </div>
                 <div>
-                  <p class="font-display font-semibold text-white"><a href="https://paconlineoficial.com.br/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-300">Terapia PAC Online</a></p>
-                  <p class="text-sm text-slate-400" data-i18n="rec.award"></p>
+                  <p class="font-display font-semibold text-navy-950"><a href="https://paconlineoficial.com.br/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600">Terapia PAC Online</a></p>
+                  <p class="text-sm text-slate-500" data-i18n="rec.award"></p>
                 </div>
               </div>
             </div>
 
             <ul class="grid gap-4 lg:col-span-2">
-              <li class="glass flex items-start gap-4 rounded-2xl p-5">
-                <span class="font-display text-3xl font-bold text-gradient leading-none">20+</span>
-                <span class="text-sm leading-snug text-slate-300"><strong class="block text-white" data-i18n="rec.m1t"></strong><span data-i18n="rec.m1d"></span></span>
+              <li class="flex items-start gap-4 rounded-2xl bg-white p-5">
+                <span class="font-display text-3xl font-bold leading-none text-brand">15+</span>
+                <span class="text-sm leading-snug text-slate-500"><strong class="block text-navy-950" data-i18n="rec.m1t"></strong><span data-i18n="rec.m1d"></span></span>
               </li>
-              <li class="glass flex items-start gap-4 rounded-2xl p-5">
+              <li class="flex items-start gap-4 rounded-2xl bg-white p-5">
                 <i data-lucide="shield-check" class="mt-0.5 h-8 w-8 shrink-0 text-brand"></i>
-                <span class="text-sm leading-snug text-slate-300"><strong class="block text-white" data-i18n="rec.m2t"></strong><span data-i18n="rec.m2d"></span></span>
+                <span class="text-sm leading-snug text-slate-500"><strong class="block text-navy-950" data-i18n="rec.m2t"></strong><span data-i18n="rec.m2d"></span></span>
               </li>
-              <li class="glass flex items-start gap-4 rounded-2xl p-5">
+              <li class="flex items-start gap-4 rounded-2xl bg-white p-5">
                 <i data-lucide="rocket" class="mt-0.5 h-8 w-8 shrink-0 text-brand"></i>
-                <span class="text-sm leading-snug text-slate-300"><strong class="block text-white" data-i18n="rec.m3t"></strong><span data-i18n="rec.m3d"></span></span>
+                <span class="text-sm leading-snug text-slate-500"><strong class="block text-navy-950" data-i18n="rec.m3t"></strong><span data-i18n="rec.m3d"></span></span>
               </li>
             </ul>
           </div>
@@ -427,10 +422,15 @@
                 <span class="min-w-0"><span class="block text-xs uppercase tracking-wider text-slate-500">Email</span>
                   <a data-email-link class="break-all text-brand-600 underline-offset-4 hover:underline" href="#">email</a></span>
               </li>
+              <li class="flex gap-4">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand/15 text-brand"><i data-lucide="inbox" class="h-5 w-5"></i></span>
+                <span class="min-w-0"><span class="block text-xs uppercase tracking-wider text-slate-500">Webmail</span>
+                  <a data-webmail-link class="text-brand-600 underline-offset-4 hover:underline" href="#" target="_blank" rel="noopener noreferrer">Webmail</a></span>
+              </li>
             </ul>
 
             <div class="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">
-              <p class="flex items-center gap-2 font-semibold text-navy-950"><i data-lucide="calendar-days" class="h-4 w-4 text-brand"></i> MWC Barcelona 2027</p>
+              <p class="flex items-center gap-2 font-semibold text-navy-950"><i data-lucide="calendar-days" class="h-4 w-4 text-brand"></i> <span data-i18n="ct.meetTitle"></span></p>
               <p class="mt-1 text-slate-500" data-i18n="ct.mwc"></p>
             </div>
           </aside>
@@ -459,7 +459,7 @@
                   <select id="interest" name="interest" required
                           class="w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-navy-950 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20">
                     <option value="" disabled selected data-i18n="f.select"></option>
-                    <option value="MWC Barcelona 2027 Meeting" data-i18n="o.mwc"></option>
+                    <option value="Meeting" data-i18n="o.meet"></option>
                     <option value="GovTech &amp; Smart Cities (MelhoraAí)" data-i18n="o.gov"></option>
                     <option value="Crisis Response (RedeAbrigo)" data-i18n="o.crisis"></option>
                     <option value="HealthTech (EMDRBridge)" data-i18n="o.health"></option>
@@ -505,16 +505,26 @@
     </section>
   </main>
 
+  <div id="shotModal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-navy-950/80 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="shotModalTitle">
+    <button id="shotModalClose" type="button" class="absolute right-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-navy-950 shadow-lg transition hover:bg-slate-100" data-i18n-aria="sol.closeShot">
+      <i data-lucide="x" class="h-5 w-5"></i>
+    </button>
+    <img id="shotModalImg" alt="" class="max-h-[88vh] max-w-full rounded-xl object-contain shadow-2xl" />
+    <p id="shotModalTitle" class="sr-only"></p>
+  </div>
+
   <!-- ====================== FOOTER ====================== -->
   <footer class="border-t border-slate-200 bg-white">
     <div class="mx-auto flex max-w-7xl flex-col items-center gap-4 px-5 py-10 text-center sm:px-8 md:flex-row md:justify-between md:text-left">
       <div>
         <p class="text-sm text-slate-500" data-i18n="ft.copy"></p>
-        <p class="mt-1 text-xs text-slate-500" data-i18n="ft.sub"></p>
       </div>
-      <a href="#top" class="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-navy-950">
-        <span data-i18n="ft.top"></span> <i data-lucide="arrow-up" class="h-4 w-4"></i>
-      </a>
+      <div class="flex items-center gap-5">
+        <a data-webmail-link href="#" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-slate-500 hover:text-navy-950">Webmail</a>
+        <a href="#top" class="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-navy-950">
+          <span data-i18n="ft.top"></span> <i data-lucide="arrow-up" class="h-4 w-4"></i>
+        </a>
+      </div>
     </div>
   </footer>
 
@@ -528,16 +538,15 @@
     const I18N = {
       en: {
         'meta.title': 'EquilibraTech | Scalable Cloud, AI & Mission-Critical SaaS',
-        'meta.desc': 'EquilibraTech architects enterprise-grade digital platforms across GovTech, Crisis Response and HealthTech. Brasil IT+ member and MWC Barcelona 2027 applicant.',
+        'meta.desc': 'EquilibraTech architects enterprise-grade digital platforms across GovTech, Crisis Response and HealthTech.',
         'nav.solutions': 'Solutions', 'nav.recognition': 'Global Recognition', 'nav.security': 'Tech & Security', 'nav.contact': 'Contact',
-        'nav.cta': 'Book MWC 2027 Meeting', 'nav.menu': 'Menu',
-        'hero.badge': 'Brasil IT+ Member • MWC Barcelona 2027 Applicant',
+        'nav.cta': 'Schedule a Meeting', 'nav.menu': 'Menu',
         'hero.h1': `Scalable Cloud, AI & ${GR('Mission-Critical SaaS')} Solutions for Global Impact.`,
         'hero.sub': 'EquilibraTech architects enterprise-grade digital platforms across GovTech, Crisis Response, and HealthTech—combining resilient cloud infrastructure, applied AI, and international scientific validation.',
         'hero.cta1': 'Explore Our Portfolio', 'hero.cta2': 'Connect With Our Founder',
-        'hero.s1t': 'Sectors', 'hero.s1d': 'Gov · Crisis · Health', 'hero.s2t': 'Compliance', 'hero.s3t': 'Experience', 'hero.s3d': '20+ Years',
+        'hero.s1t': 'Sectors', 'hero.s1d': 'Gov · Crisis · Health', 'hero.s2t': 'Compliance', 'hero.s3t': 'Experience', 'hero.s3d': '15+ Years',
         'sol.eyebrow': 'Core Solutions Portfolio', 'sol.title': 'Platforms built for the moments that matter',
-        'sol.sub': 'Four production-grade platforms serving cities, humanitarian responders and clinicians.', 'sol.demo': 'Request Demo', 'sol.visit': 'Visit site',
+        'sol.sub': 'Four production-grade platforms serving cities, humanitarian responders and clinicians.', 'sol.demo': 'Request Demo', 'sol.visit': 'Visit site', 'sol.viewShot': 'View screenshot', 'sol.closeShot': 'Close',
         'c1.tag': 'Cloud SaaS • Civic Intelligence', 'c1.sub': 'GovTech & Smart Cities',
         'c1.desc': 'Smart municipal management and citizen engagement platform empowering city governments with real-time operational analytics, automated workflows, and transparent public service delivery.',
         'c2.tag': 'Offline-First • Disaster Response', 'c2.sub': 'Humanitarian & Crisis Logistics',
@@ -552,16 +561,17 @@
         'rec.m1t': 'Years of Experience', 'rec.m1d': 'Senior Software Architecture across mission-critical systems.',
         'rec.m2t': 'Cloud, AI & Data Privacy', 'rec.m2d': 'Enterprise cloud and AI integration, LGPD / GDPR-ready.',
         'rec.m3t': 'Proven in Production', 'rec.m3d': 'Deployments across Public & Healthcare sectors.',
-        'cap.eyebrow': 'Enterprise Capabilities', 'cap.title': 'Aligned with the themes shaping MWC 2027', 'cap.sub': 'Four engineering pillars behind every platform we deliver.',
+        'cap.eyebrow': 'Enterprise Capabilities', 'cap.title': 'Engineering pillars for mission-critical platforms', 'cap.sub': 'Four engineering pillars behind every platform we deliver.',
         'cap.p1t': 'Cloud-Native SaaS Architecture', 'cap.p1d': 'Multi-tenant, elastic and API-first platforms designed to scale from one municipality to a whole continent.',
         'cap.p2t': 'Applied Artificial Intelligence', 'cap.p2d': 'Practical AI for analytics, automated reporting and decision support—integrated into real operational workflows.',
         'cap.p3t': 'Information Security & Compliance', 'cap.p3d': 'Encryption, access control and privacy-by-design practices aligned with LGPD and GDPR requirements.',
         'cap.p4t': 'High-Availability Mission Systems', 'cap.p4d': 'Resilient, offline-capable systems engineered to keep operating when connectivity and conditions do not.',
         'ct.eyebrow': 'Contact & International Partnerships', 'ct.title': 'Let’s build resilient technology together',
-        'ct.sub': 'B2B partnerships, European distribution and MWC Barcelona 2027 meeting scheduling.',
+        'ct.sub': 'B2B partnerships, European distribution and meeting scheduling.',
         'ct.direct': 'Direct Contact', 'ct.company': 'Company', 'ct.location': 'Location', 'ct.locationVal': 'Curitiba / Pinhais, Paraná, Brazil',
         'ct.rep': 'Representative', 'ct.role': 'Founder & Principal Architect',
-        'ct.mwc': 'Brasil IT+ Member Company • Scheduling meetings for MWC Barcelona 2027. Request a slot and we’ll confirm within 2 business days.',
+        'ct.meetTitle': 'Schedule a meeting',
+        'ct.mwc': 'Request a slot and we’ll confirm within 2 business days.',
         'f.title': 'Request a Meeting or Demo', 'f.name': 'Name', 'f.namePh': 'Jane Doe', 'f.org': 'Organization', 'f.orgPh': 'Company / Institution',
         'f.country': 'Country', 'f.countryPh': 'Spain', 'f.interest': 'Interest Area', 'f.select': 'Select an area',
         'f.message': 'Message', 'f.messagePh': 'Tell us about your goals, timeline and preferred meeting dates.',
@@ -570,24 +580,23 @@
         'f.okTitle': 'Request received', 'f.okSent': 'Thank you, {name}. Our team will get back to you shortly.',
         'f.okMailto': 'Thank you, {name}. To complete your request, send it with your email client below.',
         'f.okMail': 'Send via email client', 'f.okAgain': 'Send another request',
-        'o.mwc': 'MWC Barcelona 2027 Meeting', 'o.gov': 'GovTech & Smart Cities (MelhoraAí)', 'o.crisis': 'Crisis Response (RedeAbrigo)',
+        'o.meet': 'Meeting', 'o.gov': 'GovTech & Smart Cities (MelhoraAí)', 'o.crisis': 'Crisis Response (RedeAbrigo)',
         'o.health': 'HealthTech (EMDRBridge)', 'o.pac': 'HealthTech (Terapia PAC Online)', 'o.partner': 'Strategic Partnership / Founder Meeting', 'o.dist': 'European Distribution', 'o.invest': 'Investment', 'o.other': 'Other',
         'ft.copy': '© 2026–2027 EquilibraTech Soluções Tecnológicas Ltda. All rights reserved.',
-        'ft.sub': 'Proud participant in the Brasil IT+ Internationalization Program (Softex / ApexBrasil).', 'ft.top': 'Back to top'
+        'ft.top': 'Back to top'
       },
 
       pt: {
         'meta.title': 'EquilibraTech | Nuvem Escalável, IA e SaaS de Missão Crítica',
-        'meta.desc': 'A EquilibraTech projeta plataformas digitais de nível empresarial para GovTech, Resposta a Crises e HealthTech. Membro Brasil IT+ e candidata ao MWC Barcelona 2027.',
+        'meta.desc': 'A EquilibraTech projeta plataformas digitais de nível empresarial para GovTech, Resposta a Crises e HealthTech.',
         'nav.solutions': 'Soluções', 'nav.recognition': 'Reconhecimento Global', 'nav.security': 'Tecnologia e Segurança', 'nav.contact': 'Contato',
-        'nav.cta': 'Agendar Reunião MWC 2027', 'nav.menu': 'Menu',
-        'hero.badge': 'Membro Brasil IT+ • Candidata MWC Barcelona 2027',
+        'nav.cta': 'Agendar Reunião', 'nav.menu': 'Menu',
         'hero.h1': `Soluções Escaláveis em Nuvem, IA e ${GR('SaaS de Missão Crítica')} para Impacto Global.`,
         'hero.sub': 'A EquilibraTech projeta plataformas digitais de nível empresarial para GovTech, Resposta a Crises e HealthTech — combinando infraestrutura em nuvem resiliente, IA aplicada e validação científica internacional.',
         'hero.cta1': 'Conheça Nosso Portfólio', 'hero.cta2': 'Fale com Nosso Fundador',
-        'hero.s1t': 'Setores', 'hero.s1d': 'Gov · Crise · Saúde', 'hero.s2t': 'Conformidade', 'hero.s3t': 'Experiência', 'hero.s3d': '20+ Anos',
+        'hero.s1t': 'Setores', 'hero.s1d': 'Gov · Crise · Saúde', 'hero.s2t': 'Conformidade', 'hero.s3t': 'Experiência', 'hero.s3d': '15+ Anos',
         'sol.eyebrow': 'Portfólio de Soluções', 'sol.title': 'Plataformas feitas para os momentos que importam',
-        'sol.sub': 'Quatro plataformas em produção que atendem cidades, equipes humanitárias e profissionais de saúde.', 'sol.demo': 'Solicitar Demonstração', 'sol.visit': 'Acessar o site',
+        'sol.sub': 'Quatro plataformas em produção que atendem cidades, equipes humanitárias e profissionais de saúde.', 'sol.demo': 'Solicitar Demonstração', 'sol.visit': 'Acessar o site', 'sol.viewShot': 'Ver imagem', 'sol.closeShot': 'Fechar',
         'c1.tag': 'SaaS em Nuvem • Inteligência Cívica', 'c1.sub': 'GovTech e Cidades Inteligentes',
         'c1.desc': 'Plataforma de gestão municipal inteligente e engajamento cidadão que capacita governos locais com análises operacionais em tempo real, fluxos de trabalho automatizados e entrega transparente de serviços públicos.',
         'c2.tag': 'Offline-First • Resposta a Desastres', 'c2.sub': 'Logística Humanitária e de Crises',
@@ -602,16 +611,17 @@
         'rec.m1t': 'Anos de Experiência', 'rec.m1d': 'Arquitetura de software sênior em sistemas de missão crítica.',
         'rec.m2t': 'Nuvem, IA e Privacidade de Dados', 'rec.m2d': 'Nuvem corporativa e integração de IA, prontos para LGPD / GDPR.',
         'rec.m3t': 'Comprovado em Produção', 'rec.m3d': 'Implantações nos setores público e de saúde.',
-        'cap.eyebrow': 'Capacidades Corporativas', 'cap.title': 'Alinhadas aos temas que movem o MWC 2027', 'cap.sub': 'Quatro pilares de engenharia por trás de cada plataforma que entregamos.',
+        'cap.eyebrow': 'Capacidades Corporativas', 'cap.title': 'Pilares de engenharia para plataformas de missão crítica', 'cap.sub': 'Quatro pilares de engenharia por trás de cada plataforma que entregamos.',
         'cap.p1t': 'Arquitetura SaaS Cloud-Native', 'cap.p1d': 'Plataformas multi-tenant, elásticas e API-first, projetadas para escalar de um município a um continente inteiro.',
         'cap.p2t': 'Inteligência Artificial Aplicada', 'cap.p2d': 'IA prática para análises, relatórios automatizados e apoio à decisão — integrada a fluxos operacionais reais.',
         'cap.p3t': 'Segurança da Informação e Conformidade', 'cap.p3d': 'Criptografia, controle de acesso e práticas de privacidade desde a concepção, alinhadas à LGPD e ao GDPR.',
         'cap.p4t': 'Sistemas de Missão com Alta Disponibilidade', 'cap.p4d': 'Sistemas resilientes e capazes de operar offline, projetados para continuar funcionando quando a conectividade e as condições falham.',
         'ct.eyebrow': 'Contato e Parcerias Internacionais', 'ct.title': 'Vamos construir tecnologia resiliente juntos',
-        'ct.sub': 'Parcerias B2B, distribuição na Europa e agendamento de reuniões no MWC Barcelona 2027.',
+        'ct.sub': 'Parcerias B2B, distribuição na Europa e agendamento de reuniões.',
         'ct.direct': 'Contato Direto', 'ct.company': 'Empresa', 'ct.location': 'Localização', 'ct.locationVal': 'Curitiba / Pinhais, Paraná, Brasil',
         'ct.rep': 'Representante', 'ct.role': 'Fundador e Arquiteto Principal',
-        'ct.mwc': 'Empresa Membro Brasil IT+ • Agendando reuniões para o MWC Barcelona 2027. Solicite um horário e confirmaremos em até 2 dias úteis.',
+        'ct.meetTitle': 'Agende uma reunião',
+        'ct.mwc': 'Solicite um horário e confirmaremos em até 2 dias úteis.',
         'f.title': 'Solicite uma Reunião ou Demonstração', 'f.name': 'Nome', 'f.namePh': 'Maria Silva', 'f.org': 'Organização', 'f.orgPh': 'Empresa / Instituição',
         'f.country': 'País', 'f.countryPh': 'Espanha', 'f.interest': 'Área de Interesse', 'f.select': 'Selecione uma área',
         'f.message': 'Mensagem', 'f.messagePh': 'Conte-nos sobre seus objetivos, prazos e datas preferidas para reunião.',
@@ -620,24 +630,23 @@
         'f.okTitle': 'Solicitação recebida', 'f.okSent': 'Obrigado, {name}. Nossa equipe entrará em contato em breve.',
         'f.okMailto': 'Obrigado, {name}. Para concluir sua solicitação, envie-a pelo seu programa de e-mail abaixo.',
         'f.okMail': 'Enviar pelo programa de e-mail', 'f.okAgain': 'Enviar outra solicitação',
-        'o.mwc': 'Reunião MWC Barcelona 2027', 'o.gov': 'GovTech e Cidades Inteligentes (MelhoraAí)', 'o.crisis': 'Resposta a Crises (RedeAbrigo)',
+        'o.meet': 'Reunião', 'o.gov': 'GovTech e Cidades Inteligentes (MelhoraAí)', 'o.crisis': 'Resposta a Crises (RedeAbrigo)',
         'o.health': 'HealthTech (EMDRBridge)', 'o.pac': 'HealthTech (Terapia PAC Online)', 'o.partner': 'Parceria Estratégica / Reunião com o Fundador', 'o.dist': 'Distribuição na Europa', 'o.invest': 'Investimento', 'o.other': 'Outro',
         'ft.copy': '© 2026–2027 EquilibraTech Soluções Tecnológicas Ltda. Todos os direitos reservados.',
-        'ft.sub': 'Orgulhosa participante do Programa de Internacionalização Brasil IT+ (Softex / ApexBrasil).', 'ft.top': 'Voltar ao topo'
+        'ft.top': 'Voltar ao topo'
       },
 
       es: {
         'meta.title': 'EquilibraTech | Nube Escalable, IA y SaaS de Misión Crítica',
-        'meta.desc': 'EquilibraTech diseña plataformas digitales de nivel empresarial para GovTech, Respuesta a Crisis y HealthTech. Miembro Brasil IT+ y candidata al MWC Barcelona 2027.',
+        'meta.desc': 'EquilibraTech diseña plataformas digitales de nivel empresarial para GovTech, Respuesta a Crisis y HealthTech.',
         'nav.solutions': 'Soluciones', 'nav.recognition': 'Reconocimiento Global', 'nav.security': 'Tecnología y Seguridad', 'nav.contact': 'Contacto',
-        'nav.cta': 'Reservar Reunión MWC 2027', 'nav.menu': 'Menú',
-        'hero.badge': 'Miembro Brasil IT+ • Candidata MWC Barcelona 2027',
+        'nav.cta': 'Agendar reunión', 'nav.menu': 'Menú',
         'hero.h1': `Soluciones Escalables en la Nube, IA y ${GR('SaaS de Misión Crítica')} para un Impacto Global.`,
         'hero.sub': 'EquilibraTech diseña plataformas digitales de nivel empresarial para GovTech, Respuesta a Crisis y HealthTech, combinando infraestructura en la nube resiliente, IA aplicada y validación científica internacional.',
         'hero.cta1': 'Explore Nuestro Portafolio', 'hero.cta2': 'Hable con Nuestro Fundador',
-        'hero.s1t': 'Sectores', 'hero.s1d': 'Gob · Crisis · Salud', 'hero.s2t': 'Cumplimiento', 'hero.s3t': 'Experiencia', 'hero.s3d': '+20 Años',
+        'hero.s1t': 'Sectores', 'hero.s1d': 'Gob · Crisis · Salud', 'hero.s2t': 'Cumplimiento', 'hero.s3t': 'Experiencia', 'hero.s3d': '+15 Años',
         'sol.eyebrow': 'Portafolio de Soluciones', 'sol.title': 'Plataformas creadas para los momentos que importan',
-        'sol.sub': 'Cuatro plataformas en producción al servicio de ciudades, equipos humanitarios y profesionales de la salud.', 'sol.demo': 'Solicitar Demostración', 'sol.visit': 'Visitar el sitio',
+        'sol.sub': 'Cuatro plataformas en producción al servicio de ciudades, equipos humanitarios y profesionales de la salud.', 'sol.demo': 'Solicitar Demostración', 'sol.visit': 'Visitar el sitio', 'sol.viewShot': 'Ver imagen', 'sol.closeShot': 'Cerrar',
         'c1.tag': 'SaaS en la Nube • Inteligencia Cívica', 'c1.sub': 'GovTech y Ciudades Inteligentes',
         'c1.desc': 'Plataforma de gestión municipal inteligente y participación ciudadana que ofrece a los gobiernos locales analítica operativa en tiempo real, flujos de trabajo automatizados y una prestación transparente de los servicios públicos.',
         'c2.tag': 'Offline-First • Respuesta a Desastres', 'c2.sub': 'Logística Humanitaria y de Crisis',
@@ -652,16 +661,17 @@
         'rec.m1t': 'Años de Experiencia', 'rec.m1d': 'Arquitectura de software sénior en sistemas de misión crítica.',
         'rec.m2t': 'Nube, IA y Privacidad de Datos', 'rec.m2d': 'Nube empresarial e integración de IA, listas para LGPD / GDPR.',
         'rec.m3t': 'Probado en Producción', 'rec.m3d': 'Implementaciones en los sectores público y sanitario.',
-        'cap.eyebrow': 'Capacidades Empresariales', 'cap.title': 'Alineadas con los temas que marcan el MWC 2027', 'cap.sub': 'Cuatro pilares de ingeniería detrás de cada plataforma que entregamos.',
+        'cap.eyebrow': 'Capacidades Empresariales', 'cap.title': 'Pilares de ingeniería para plataformas de misión crítica', 'cap.sub': 'Cuatro pilares de ingeniería detrás de cada plataforma que entregamos.',
         'cap.p1t': 'Arquitectura SaaS Cloud-Native', 'cap.p1d': 'Plataformas multi-tenant, elásticas y API-first, diseñadas para escalar desde un municipio hasta un continente entero.',
         'cap.p2t': 'Inteligencia Artificial Aplicada', 'cap.p2d': 'IA práctica para analítica, informes automatizados y apoyo a la decisión, integrada en flujos operativos reales.',
         'cap.p3t': 'Seguridad de la Información y Cumplimiento', 'cap.p3d': 'Cifrado, control de acceso y privacidad desde el diseño, alineados con los requisitos de la LGPD y el GDPR.',
         'cap.p4t': 'Sistemas de Misión de Alta Disponibilidad', 'cap.p4d': 'Sistemas resilientes y con capacidad offline, diseñados para seguir funcionando cuando fallan la conectividad y las condiciones.',
         'ct.eyebrow': 'Contacto y Alianzas Internacionales', 'ct.title': 'Construyamos juntos tecnología resiliente',
-        'ct.sub': 'Alianzas B2B, distribución europea y programación de reuniones en el MWC Barcelona 2027.',
+        'ct.sub': 'Alianzas B2B, distribución europea y programación de reuniones.',
         'ct.direct': 'Contacto Directo', 'ct.company': 'Empresa', 'ct.location': 'Ubicación', 'ct.locationVal': 'Curitiba / Pinhais, Paraná, Brasil',
         'ct.rep': 'Representante', 'ct.role': 'Fundador y Arquitecto Principal',
-        'ct.mwc': 'Empresa Miembro Brasil IT+ • Agendando reuniones para el MWC Barcelona 2027. Solicite un horario y confirmaremos en un plazo de 2 días hábiles.',
+        'ct.meetTitle': 'Agende una reunión',
+        'ct.mwc': 'Solicite un horario y confirmaremos en un plazo de 2 días hábiles.',
         'f.title': 'Solicite una Reunión o Demostración', 'f.name': 'Nombre', 'f.namePh': 'María García', 'f.org': 'Organización', 'f.orgPh': 'Empresa / Institución',
         'f.country': 'País', 'f.countryPh': 'España', 'f.interest': 'Área de Interés', 'f.select': 'Seleccione un área',
         'f.message': 'Mensaje', 'f.messagePh': 'Cuéntenos sus objetivos, plazos y fechas preferidas para la reunión.',
@@ -670,10 +680,10 @@
         'f.okTitle': 'Solicitud recibida', 'f.okSent': 'Gracias, {name}. Nuestro equipo se pondrá en contacto con usted en breve.',
         'f.okMailto': 'Gracias, {name}. Para completar su solicitud, envíela con su cliente de correo a continuación.',
         'f.okMail': 'Enviar con el cliente de correo', 'f.okAgain': 'Enviar otra solicitud',
-        'o.mwc': 'Reunión MWC Barcelona 2027', 'o.gov': 'GovTech y Ciudades Inteligentes (MelhoraAí)', 'o.crisis': 'Respuesta a Crisis (RedeAbrigo)',
+        'o.meet': 'Reunión', 'o.gov': 'GovTech y Ciudades Inteligentes (MelhoraAí)', 'o.crisis': 'Respuesta a Crisis (RedeAbrigo)',
         'o.health': 'HealthTech (EMDRBridge)', 'o.pac': 'HealthTech (Terapia PAC Online)', 'o.partner': 'Alianza Estratégica / Reunión con el Fundador', 'o.dist': 'Distribución en Europa', 'o.invest': 'Inversión', 'o.other': 'Otro',
         'ft.copy': '© 2026–2027 EquilibraTech Soluções Tecnológicas Ltda. Todos los derechos reservados.',
-        'ft.sub': 'Orgullosa participante del Programa de Internacionalización Brasil IT+ (Softex / ApexBrasil).', 'ft.top': 'Volver arriba'
+        'ft.top': 'Volver arriba'
       }
     };
 
@@ -733,10 +743,42 @@
       applyLang(detectLang());
       if (window.lucide) lucide.createIcons();
 
+      // Product screenshot lightbox
+      const shotModal = $('#shotModal');
+      const shotImg = $('#shotModalImg');
+      const shotTitle = $('#shotModalTitle');
+      let shotOpener = null;
+      const closeShot = () => {
+        if (shotModal.classList.contains('hidden')) return;
+        shotModal.classList.add('hidden');
+        shotModal.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+        const solutions = $('#solutions');
+        if (solutions) solutions.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (shotOpener) shotOpener.focus();
+      };
+      $$('.shot-open').forEach(btn => btn.addEventListener('click', () => {
+        const img = $('img', btn);
+        if (!img || img.classList.contains('hidden')) return;
+        shotOpener = btn;
+        shotImg.src = img.currentSrc || img.src;
+        shotImg.alt = img.alt || '';
+        shotTitle.textContent = img.alt || '';
+        shotModal.classList.remove('hidden');
+        shotModal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+        $('#shotModalClose').focus();
+        lucide.createIcons();
+      }));
+      $('#shotModalClose').addEventListener('click', closeShot);
+      shotModal.addEventListener('click', ev => { if (ev.target === shotModal) closeShot(); });
+      document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeShot(); });
+
       $$('.lang-btn').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
 
       // Configurable email
       $$('[data-email-link]').forEach(a => { a.href = 'mailto:' + cfg.contactEmail; a.textContent = cfg.contactEmail; });
+      $$('[data-webmail-link]').forEach(a => { a.href = cfg.webmailUrl; });
 
       // Navbar background on scroll
       const navbar = $('#navbar');
